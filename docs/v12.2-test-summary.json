@@ -1,0 +1,38 @@
+{
+  "release": "12.2.0",
+  "scope": "stability repair; no feature additions",
+  "live_deployment_observation": "Public GitHub Pages page still served V12.0 when inspected; this repair bundle has not been published to GitHub.",
+  "checks": {
+    "javascript_inline_and_external_sources_parsed": 34,
+    "python_backend_compiled": true,
+    "deployment_audit": "passed: 7 Classic pages, 7 optional 3D pages, shared 3D dependencies, static fallbacks, readiness handshakes, local HTML paths",
+    "portal_interaction_smoke": "passed: 7 game cards, 12 categories, search, category filtering, Classic-default launch, explicit 3D toggle, simulated 3D fallback, close",
+    "classic_game_smoke": "passed 7/7 start paths, primary button wiring and Classic-ready handshakes",
+    "button_binding_checks": {
+      "identified_static_game_controls": 48,
+      "additional_rune_raiders_directional_buttons": 4,
+      "additional_vault_directional_buttons": 4,
+      "additional_starhold_build_selectors": 3,
+      "crystal_cascade_tile_buttons": 64
+    },
+    "asset_audit": "passed: seven game covers, seven SVG crests, fourteen versioned game entry pages, local CSS url() assets",
+    "webgl_fallback_simulation": "passed 7/7 games",
+    "mock_webgl_game_loop_simulation": "passed 7/7 games",
+    "crystal_cascade_special_gem_logic": "passed row, column, prism and nova checks",
+    "starhold_campaign_simulation": {
+      "wave": 10,
+      "core_integrity": 21,
+      "towers": 6,
+      "enemies_remaining": 0,
+      "wave_active": false
+    },
+    "api_default_mode": "classic for all seven games; optional 3d mode remains available",
+    "zip_integrity": "passed after packaging",
+    "javascript_sources_parsed": 34
+  },
+  "limitations": [
+    "Real Android browser/GPU playthrough could not be run in this environment.",
+    "Chromium navigation is blocked in this environment; simulated DOM and mock-WebGL tests are not a substitute for real device testing.",
+    "GitHub write/commit connection is not currently connected, so the public Pages deployment is not changed by packaging this repair."
+  ]
+}

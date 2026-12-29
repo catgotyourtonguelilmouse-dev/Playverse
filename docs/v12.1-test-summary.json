@@ -1,0 +1,21 @@
+{
+  "release": "12.1.1",
+  "javascript_syntax_checks": 63,
+  "javascript_syntax_passed": 63,
+  "javascript_syntax_failures": 0,
+  "included_node_test_scripts": 7,
+  "included_node_test_scripts_passed": 7,
+  "classic_default": true,
+  "optional_webgl_only": true,
+  "webgl_preflight_context_removed": true,
+  "idle_3d_loop_removed": true,
+  "close_invalidates_pending_launch_timeout": true,
+  "missing_local_static_references": 0,
+  "missing_portal_game_targets": 0,
+  "backend_compile": "passed",
+  "real_chromium_test": "blocked by environment policy (ERR_BLOCKED_BY_ADMINISTRATOR)",
+  "real_android_gpu_test": "not performed; requires user device/deployment",
+  "limitations": [
+    "Mock DOM/canvas and mock WebGL tests validate execution and game logic, not real GPU rendering or real Android touch behavior."
+  ]
+}
