@@ -1,0 +1,14 @@
+{
+  "version": "11.0.0",
+  "games": 7,
+  "inline_js_blocks": 37,
+  "inline_js_failures": 0,
+  "shared_modules_failures": 0,
+  "2_5d_renderer_smoke_test": "passed",
+  "missing_local_refs": 0,
+  "missing_dom_ids": 0,
+  "missing_card_art": [],
+  "mage_frames_present": 8,
+  "backend_python_compile": "passed",
+  "browser_visual_test": "blocked by ERR_BLOCKED_BY_ADMINISTRATOR; manual Android/desktop check still required"
+}

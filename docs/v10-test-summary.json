@@ -1,0 +1,84 @@
+{
+  "syntax_files": 18,
+  "syntax_passed": 18,
+  "engine_smoke": "PlayverseEngine smoke tests passed: 10.0.0",
+  "runtime_games": [
+    {
+      "game": "neon-drift",
+      "status": "PASS",
+      "engine": true,
+      "canvas": true
+    },
+    {
+      "game": "rune-raiders",
+      "status": "PASS",
+      "engine": true,
+      "canvas": true
+    },
+    {
+      "game": "skybound-sprint",
+      "status": "PASS",
+      "engine": true,
+      "canvas": true
+    },
+    {
+      "game": "crystal-cascade",
+      "status": "PASS",
+      "engine": true,
+      "canvas": false
+    },
+    {
+      "game": "hexfront-tactics",
+      "status": "PASS",
+      "engine": true,
+      "canvas": true
+    },
+    {
+      "game": "vault-of-echoes",
+      "status": "PASS",
+      "engine": true,
+      "canvas": true
+    },
+    {
+      "game": "starhold-defense",
+      "status": "PASS",
+      "engine": true,
+      "canvas": true
+    }
+  ],
+  "starhold_simulation": {
+    "result": "campaign won",
+    "wave": 10,
+    "core_remaining": 22,
+    "credits_remaining": 3889,
+    "score": 2354,
+    "towers_deployed": 8,
+    "enemies_remaining": 0
+  },
+  "mage_animator": {
+    "during": {
+      "name": "cast",
+      "frame": 7,
+      "src": "../../assets/sprites/rune-mage-v10/frame-7.png"
+    },
+    "after": {
+      "name": "idle",
+      "frame": 0
+    }
+  },
+  "dom_missing": [],
+  "missing_assets": [
+    [
+      "games/rune-raiders/index.html",
+      "../../assets/sprites/rune-mage-v10/frame-"
+    ]
+  ],
+  "missing_expected_assets": [],
+  "portal_launch_targets": 7,
+  "backend_python": "passed",
+  "runtime_startup_smoke_passed": 7,
+  "runtime_startup_smoke_total": 7,
+  "missing_static_assets": [],
+  "dynamic_mage_frames_verified": 8,
+  "browser_playthrough": "blocked by ERR_BLOCKED_BY_ADMINISTRATOR for localhost navigation; real device/browser QA remains outstanding"
+}
