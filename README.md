@@ -1,52 +1,28 @@
-# Playverse v9.0 — Graphics, Animation & Automation Upgrade
+# Playverse V11.0 — 3D Look Upgrade
 
-Playverse v9.0 keeps the V8.1 portal design and seven-game library, while upgrading what happens inside the games: character animation, motion, impact feedback, enemy/tower presentation, and offline automation.
+V11 builds on the V10 shared runtime and gives all seven browser games a cohesive 2.5D / 3D-style presentation. This is a Canvas-native renderer, not a full polygonal 3D engine or a Three.js/WebGL conversion. It uses perspective, extruded geometry, beveled tiles, volumetric-style lighting, raised platforms, 3D-style props, depth shadows and richer environment artwork while keeping the established controls and game mechanics.
 
-## What changed in v9.0
+## Visual upgrades
+- New 3D environment artwork for Neon Drift, Rune Raiders, Skybound Sprint and Hexfront Tactics.
+- Shared `assets/js/playverse-3d.js` module with cuboids, isometric tiles, spheres, columns, raised paths, sky platforms, arena plinths, tower bases and canvas perspective mounting.
+- Neon Drift: layered perspective highway, raised neon barriers and glossy drone orbs.
+- Rune Raiders: raised ritual arena, dimensional pillars, orb/projectile shading and depth shadows.
+- Skybound Sprint: floating-island ground slab, layered platforms and extruded spike hazards.
+- Crystal Cascade: perspective board tilt, beveled tile wells and deeper gem shadows.
+- Hexfront Tactics: raised tactical floor tiles, extruded cover and character ground shadows.
+- Vault of Echoes: raised stone floors/walls, stronger torch illumination and character/enemy ground shadows.
+- Starhold Defense: double-depth road bed, raised turret bases, enemy shadows and dimensional projectiles.
 
-### Graphics and animation
-- **Rune Raiders:** added an eight-frame mage spellcasting sequence and integrated illustrated enemy sprites for Shades, Runners, Brutes and Guardians. The mage now has a cast pose, movement lean, aura pulse and dash afterimages; enemies have idle motion and health bars.
-- **Neon Drift:** the car leans smoothly into lane changes, the chassis has subtle suspension motion, and the road gets speed-reactive perspective streaks and a near-miss pulse.
-- **Skybound Sprint:** the runner now leans with jump velocity, compresses on landing, leaves dash echoes and footstep puffs, while clouds move at a separate parallax speed.
-- **Hexfront Tactics:** squad movement now interpolates between tiles instead of teleporting; attacks show a travelling energy projectile and impacts animate.
-- **Vault of Echoes:** player and enemy steps animate between tiles, attacks use a slash arc, and dungeon item icons are drawn as custom vector shapes instead of font glyphs. Ghouls now use an illustrated sprite.
-- **Starhold Defense:** turrets recoil when firing, enemies bob and flash on damage, and projectiles have visible trails.
-- **Crystal Cascade:** gem tiles use staggered entrance motion and clearer selected/special-crystal animation.
-
-### Automation
-- Real-time games automatically pause when the tab/app is hidden; players explicitly resume when they return.
-- Game results and campaign events are tracked locally in the browser.
-- Crystal Cascade automatically saves a stable puzzle board and restores it when reopened; starting a new round clears the old snapshot.
-- Starhold Defense automatically saves the player's tower layout and restores it on reload during the build phase.
-- Existing local best-score and progression records remain in place.
-- The shared motion layer respects the device's `prefers-reduced-motion` accessibility setting.
-
-**Storage note:** these automation features use the browser's local storage on that device/browser. They are not cloud saves or account sync.
-
-## Games
-1. Neon Drift — arcade racing / lane survival.
-2. Rune Raiders — arena action / two-Guardian campaign.
-3. Skybound Sprint — endless runner / 2,200-metre route.
-4. Crystal Cascade — match-3 puzzle / 3,200-point mission.
-5. Hexfront Tactics — turn-based squad strategy.
-6. Vault of Echoes — three-floor dungeon roguelite.
-7. Starhold Defense — ten-wave tower defense.
+## Run the 2.5D renderer smoke test
+```bash
+node tests/3d-renderer-smoke.js
+```
 
 ## Run locally
-Extract the ZIP, open a terminal in the project folder and run:
-```bash
-python -m http.server 8000
-```
-Open http://localhost:8000. Serve from the project root so every local image, shared motion file and game page resolves correctly.
+Extract the ZIP, run `python -m http.server 8000` from the project root, then open `http://localhost:8000`. All assets are local; no external runtime CDN is required.
 
-## Controls
-- **Neon Drift:** A/D or arrows; Space pulse; Shift/X Nitro; touch buttons.
-- **Rune Raiders:** WASD/arrows, touch-drag or on-screen D-pad; Space/Shift dash; Q/Nova; P/Pause.
-- **Skybound Sprint:** Space/Up jump and double-jump; Down slide; Shift/X air dash; touch buttons.
-- **Crystal Cascade:** tap/click adjacent crystals; Hammer and Shuffle boosters.
-- **Hexfront Tactics:** tap an ally, then a highlighted tile or enemy.
-- **Vault of Echoes:** WASD/arrows, tap an adjacent tile or use the on-screen D-pad; Strike, Potion and Interact.
-- **Starhold Defense:** choose a tower, tap a glowing pad, then start the wave; tap a tower to upgrade or sell.
+## Controls and compatibility
+Existing keyboard/touch controls, fullscreen controls, game objectives and V10 runtime/animation systems are retained. Perspective tilt is deliberately subtle and reduced on small screens and devices requesting reduced motion.
 
-## Project status
-The seven titles are Playverse Originals prototypes. No third-party game content is bundled or implied to be licensed. The FastAPI backend remains a local development scaffold; production authentication, database, object storage, deployment and cloud sync are not included.
+## Important technical scope
+This release delivers a **2.5D / 3D-style Canvas upgrade**. It does not replace the games with full 3D polygonal models or a WebGL scene graph. That would be a larger engine migration requiring true 3D assets, collision volumes, camera rigs and per-game conversion. The current version keeps the working V10 games playable while adding depth to their visuals.
