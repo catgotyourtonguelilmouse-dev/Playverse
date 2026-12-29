@@ -1,3 +1,4 @@
-PLAYVERSE V11.0
-2.5D Depth Renderer · Perspective Worlds · Extruded Geometry · Dynamic Lighting
-Seven original browser games
+PLAYVERSE V12.0
+REAL-TIME WEBGL 3D GAMEPLAY
+7 Playable 3D Modes · Procedural Low-Poly Meshes · Perspective Cameras · Depth & Lighting · Mobile Controls
+Classic 2D versions retained as fallback
