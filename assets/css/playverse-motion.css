@@ -1,0 +1,18 @@
+/* Shared V9 motion language. Keeps the V8 visual identity, adds motion without layout shifts. */
+@keyframes pvPanelEnter { from { opacity: 0; transform: translateY(7px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes pvGlowPulse { 0%,100% { filter: drop-shadow(0 0 3px #b985ff44); } 50% { filter: drop-shadow(0 0 10px #c68cffaa); } }
+@keyframes pvFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes pvButtonPress { from { transform: scale(1); } 50% { transform: scale(.965); } to { transform: scale(1); } }
+@keyframes pvCanvasEnter { from { opacity: .75; filter: brightness(.82) saturate(.8); } to { opacity: 1; filter: brightness(1) saturate(1); } }
+@keyframes pvTileSpawn { 0% { opacity: 0; transform: translateY(-10px) scale(.82); filter: brightness(1.8); } 70% { opacity: 1; transform: translateY(2px) scale(1.04); } 100% { opacity: 1; transform: translateY(0) scale(1); filter: brightness(1); } }
+@keyframes pvTileSelected { 0%,100% { box-shadow: 0 0 0 2px #ffe6a4, 0 0 8px #ffdb8a66; } 50% { box-shadow: 0 0 0 3px #fff2c7, 0 0 20px #ffdb8acc; } }
+@keyframes pvSpecialCrystal { from { filter: brightness(1) drop-shadow(0 0 4px #fff1bd); } to { filter: brightness(1.3) drop-shadow(0 0 13px #e7a5ff); } }
+.panel, .card, .gamecard, .game-shell, .side, .unit-panel { animation: pvPanelEnter .42s cubic-bezier(.2,.75,.25,1) both; }
+button:active { animation: pvButtonPress .16s ease-out; }
+canvas { animation: pvCanvasEnter .55s ease-out both; }
+.pv-ambient { animation: pvFloat 3.4s ease-in-out infinite; }
+.tile { animation: pvTileSpawn .24s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--pv-tile-delay, 0ms); }
+.tile.selected { animation: pvTileSelected .8s ease-in-out infinite; }
+.tile.special { animation: pvSpecialCrystal .85s ease-in-out infinite alternate; }
+.pv-reduced-motion *, .pv-reduced-motion *::before, .pv-reduced-motion *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; } }
