@@ -1,6 +1,6 @@
-# Playverse API — v9 development foundation
+# Playverse API — v11 development foundation
 
-FastAPI scaffold with health, catalog, game-detail and rights-verified launch-gate endpoints. The in-memory seed catalog lists the seven Playverse Originals.
+FastAPI catalog scaffold retained from the V9 project. The V11 update is focused on the client-side shared game runtime and does not claim a production backend deployment.
 
 ## Run locally
 ```bash
@@ -9,12 +9,5 @@ python -m venv .venv
 pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
-API docs: http://127.0.0.1:8000/docs
 
-## Endpoints
-- `GET /health`
-- `GET /v1/games`
-- `GET /v1/games/{slug}`
-- `POST /v1/games/{slug}/launch`
-
-The launch endpoint returns local game paths for this development build. Production still requires PostgreSQL, authentication, a dedicated game origin, signed launch URLs, admin roles, tests and deployment.
+Production authentication, PostgreSQL, signed game-launch URLs, object storage and deployment remain separate tasks.
