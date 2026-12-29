@@ -1,0 +1,99 @@
+{
+  "javascript_syntax_pages": 25,
+  "javascript_syntax_passed": 25,
+  "javascript_failures": [],
+  "static_missing_asset_refs": [],
+  "game_page_integrations": [
+    {
+      "slug": "neon-drift",
+      "shared_webgl_renderer": true,
+      "shared_game_logic": true,
+      "correct_game_boot": true,
+      "classic_fallback_target_present": true
+    },
+    {
+      "slug": "rune-raiders",
+      "shared_webgl_renderer": true,
+      "shared_game_logic": true,
+      "correct_game_boot": true,
+      "classic_fallback_target_present": true
+    },
+    {
+      "slug": "skybound-sprint",
+      "shared_webgl_renderer": true,
+      "shared_game_logic": true,
+      "correct_game_boot": true,
+      "classic_fallback_target_present": true
+    },
+    {
+      "slug": "crystal-cascade",
+      "shared_webgl_renderer": true,
+      "shared_game_logic": true,
+      "correct_game_boot": true,
+      "classic_fallback_target_present": true
+    },
+    {
+      "slug": "hexfront-tactics",
+      "shared_webgl_renderer": true,
+      "shared_game_logic": true,
+      "correct_game_boot": true,
+      "classic_fallback_target_present": true
+    },
+    {
+      "slug": "vault-of-echoes",
+      "shared_webgl_renderer": true,
+      "shared_game_logic": true,
+      "correct_game_boot": true,
+      "classic_fallback_target_present": true
+    },
+    {
+      "slug": "starhold-defense",
+      "shared_webgl_renderer": true,
+      "shared_game_logic": true,
+      "correct_game_boot": true,
+      "classic_fallback_target_present": true
+    }
+  ],
+  "api_catalog_and_launch": "passed in separate FastAPI TestClient verification",
+  "crystal_specials": {
+    "row_breaker": true,
+    "column_breaker": true,
+    "prism": true,
+    "nova": true,
+    "row_sweep": true,
+    "column_sweep": true,
+    "prism_colour_clear": true,
+    "nova_3x3": true,
+    "status": "passed"
+  },
+  "starhold_campaign": "passed ten-wave simulation (see starhold-campaign-sim.js)",
+  "webgl_hardware_render": "not available in this test Chromium; target-device GPU test required",
+  "dynamic_asset_templates_verified": [
+    {
+      "source": "games/rune-raiders/index.html",
+      "template": "../../assets/sprites/rune-mage-v10/frame-{0..7}.png",
+      "present_frames": 8,
+      "status": "passed"
+    }
+  ],
+  "browser_fallback_smoke": {
+    "passed": 7,
+    "total": 7,
+    "page_errors": 0,
+    "result": "All game pages display OPEN CLASSIC 2D with a visible fallback overlay when WebGL context is unavailable."
+  },
+  "portal_smoke": {
+    "game_cards": 7,
+    "default_launch": "games3d/",
+    "classic_toggle": "games/",
+    "page_errors": 0,
+    "status": "passed"
+  },
+  "fastapi_testclient": {
+    "approved_games": 7,
+    "default_3d_launches": 7,
+    "classic_launches": 7,
+    "invalid_slug_404": 1,
+    "status": "passed"
+  }
+}
