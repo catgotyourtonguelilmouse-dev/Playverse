@@ -1,4 +1,4 @@
-/* Playverse V9 shared offline automation + motion preferences. */
+/* Playverse V10 local automation + motion preferences. Keep the V9 storage namespace for save compatibility. */
 (function () {
   'use strict';
   const STORE = 'playverse_v9_';
