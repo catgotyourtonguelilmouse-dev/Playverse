@@ -1,0 +1,215 @@
+{
+  "build": "Playverse v8.1",
+  "javascript_script_blocks_passed": 15,
+  "javascript_script_blocks_total": 15,
+  "startup_interaction_games_passed": 7,
+  "startup_interaction_games_total": 7,
+  "hexfront": {
+    "before": false,
+    "after": true,
+    "initial": {
+      "state": "playing",
+      "round": 1,
+      "allies": 3,
+      "enemies": 4,
+      "hud": "0 held \u00b7 0/2"
+    },
+    "turns": 3,
+    "final": {
+      "state": "won",
+      "round": 3,
+      "allies": 3,
+      "enemies": 1
+    },
+    "logs": [
+      {
+        "state": "playing",
+        "round": 2,
+        "allies": 3,
+        "enemies": 4,
+        "boss": 14
+      },
+      {
+        "state": "playing",
+        "round": 3,
+        "allies": 3,
+        "enemies": 3,
+        "boss": 6
+      },
+      {
+        "state": "won",
+        "round": 3,
+        "allies": 3,
+        "enemies": 1
+      }
+    ]
+  },
+  "starhold": {
+    "afterWin": {
+      "state": "won",
+      "wave": 10,
+      "core": 22,
+      "score": 2374
+    },
+    "ui": {
+      "title": "STARHOLD SECURED",
+      "waveLabel": "CAMPAIGN COMPLETE",
+      "waveDisabled": true,
+      "pauseDisabled": true,
+      "note": "All ten waves cleared. The Starhold is secure."
+    },
+    "afterReset": {
+      "state": "playing",
+      "waveDisabled": false,
+      "pauseDisabled": false,
+      "waveLabel": "START WAVE 1 \u2197"
+    },
+    "steps": 7145
+  },
+  "fullscreen_fit": [
+    {
+      "slug": "neon-drift",
+      "intrinsic": [
+        960,
+        600
+      ],
+      "fullscreen": {
+        "width": "374px",
+        "height": "234px"
+      },
+      "afterExit": {
+        "width": "",
+        "height": ""
+      }
+    },
+    {
+      "slug": "rune-raiders",
+      "intrinsic": [
+        960,
+        600
+      ],
+      "fullscreen": {
+        "width": "374px",
+        "height": "234px"
+      },
+      "afterExit": {
+        "width": "",
+        "height": ""
+      }
+    },
+    {
+      "slug": "skybound-sprint",
+      "intrinsic": [
+        960,
+        520
+      ],
+      "fullscreen": {
+        "width": "374px",
+        "height": "203px"
+      },
+      "afterExit": {
+        "width": "",
+        "height": ""
+      }
+    },
+    {
+      "slug": "hexfront-tactics",
+      "intrinsic": [
+        1000,
+        700
+      ],
+      "fullscreen": {
+        "width": "374px",
+        "height": "262px"
+      },
+      "afterExit": {
+        "width": "",
+        "height": ""
+      }
+    },
+    {
+      "slug": "vault-of-echoes",
+      "intrinsic": [
+        936,
+        648
+      ],
+      "fullscreen": {
+        "width": "374px",
+        "height": "259px"
+      },
+      "afterExit": {
+        "width": "",
+        "height": ""
+      }
+    },
+    {
+      "slug": "starhold-defense",
+      "intrinsic": [
+        1040,
+        640
+      ],
+      "fullscreen": {
+        "width": "374px",
+        "height": "230px"
+      },
+      "afterExit": {
+        "width": "",
+        "height": ""
+      }
+    }
+  ],
+  "direct_win_state_checks": [
+    {
+      "slug": "neon-drift",
+      "transition": "PASS",
+      "state": "won",
+      "title": "SECTOR CLEARED",
+      "msg": ""
+    },
+    {
+      "slug": "rune-raiders",
+      "transition": "PASS",
+      "state": "won",
+      "title": "",
+      "msg": ""
+    },
+    {
+      "slug": "skybound-sprint",
+      "transition": "PASS",
+      "state": "won",
+      "title": "",
+      "msg": ""
+    },
+    {
+      "slug": "crystal-cascade",
+      "transition": "PASS",
+      "state": "none",
+      "title": "",
+      "msg": "MISSION COMPLETE \u2014 0 points \u00b7 \u2606\u2606\u2606"
+    },
+    {
+      "slug": "hexfront-tactics",
+      "transition": "PASS",
+      "state": "won",
+      "title": "FRONTLINE SECURED",
+      "msg": "Select an ally, then click a highlighted tile or enemy."
+    },
+    {
+      "slug": "vault-of-echoes",
+      "transition": "PASS",
+      "state": "won",
+      "title": "THE VAULT IS BROKEN",
+      "msg": "Floor 1: find the key and reach the exit."
+    },
+    {
+      "slug": "starhold-defense",
+      "transition": "PASS",
+      "state": "won",
+      "title": "STARHOLD SECURED",
+      "msg": "All ten waves cleared. The Starhold is secure."
+    }
+  ],
+  "missing_static_ids_assets": [],
+  "missing_portal_launch_targets": [],
+  "backend_python_compile": "passed"
+}
