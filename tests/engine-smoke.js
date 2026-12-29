@@ -42,7 +42,7 @@ fx.update(.05);
 assert(fx.shakeTime>0&&fx.shakeTime<.2,'screen shake should decay with dt');
 
 let qualityChange='';
-const quality=new E.AdaptiveQuality({onChange:q=>qualityChange=q});
+const quality=new E.AdaptiveQuality({initial:'high',onChange:q=>qualityChange=q});
 quality.set('low');
 assert.strictEqual(qualityChange,'low','adaptive quality should notify on setting change');
 

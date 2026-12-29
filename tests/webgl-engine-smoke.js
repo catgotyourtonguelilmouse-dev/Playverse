@@ -32,7 +32,13 @@ for(const id of ids){
   for(const k of Object.keys(els))delete els[k];
   const app=context.window.Playverse3DGames.start(id);
   if(!app)throw new Error(id+': app did not start');
+  if(app.state!=='ready'||app.raf!==0)throw new Error(id+': idle 3D app should not run an animation loop');
   app.game.begin();
+  if(app.state!=='playing'||app.raf===0)throw new Error(id+': Start should begin the animation loop');
+  app.togglePause();
+  if(app.state!=='paused'||app.raf!==0)throw new Error(id+': Pause should cancel the animation loop');
+  app.togglePause();
+  if(app.state!=='playing'||app.raf===0)throw new Error(id+': Resume should restart the animation loop');
   for(let i=0;i<5;i++){app.game.update(.016);app.game.render(app.renderer,i*.016,.016)}
   if(id==='neon-drift'){app.game.action('pulse');app.keys['pad:left']=true;app.game.update(.016)}
   if(id==='rune-raiders'){app.game.action('dash');app.game.action('nova');app.game.update(.016)}
@@ -41,6 +47,8 @@ for(const id of ids){
   if(id==='hexfront-tactics'){app.game.action('attack');app.game.endRound();app.game.update(.016)}
   if(id==='vault-of-echoes'){app.game.step(1,0);app.game.action('attack');app.game.update(.016)}
   if(id==='starhold-defense'){app.game.action('pulse');const p=app.renderer.project([-6,.25,3]);app.game.pointer({x:p.x,y:p.y});app.game.action('wave');app.game.update(.016)}
-  console.log('PASS',id,'stats=',app.statsEl.innerHTML.length,'mesh=',Object.keys(app.renderer.buffers).length);
+  app.finish('TEST COMPLETE','Loop shutdown check');
+  if(app.raf!==0)throw new Error(id+': finish should cancel the animation loop');
+  console.log('PASS',id,'idle/start/pause/resume/finish loop states, stats=',app.statsEl.innerHTML.length,'mesh=',Object.keys(app.renderer.buffers).length);
 }
 console.log('Playverse V12 3D game simulation smoke tests passed.');
