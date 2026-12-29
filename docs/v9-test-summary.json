@@ -1,0 +1,23 @@
+{
+  "version": "9.0",
+  "javascript_syntax": {
+    "passed": 16,
+    "total": 16
+  },
+  "backend_python_compile": "passed",
+  "portal_game_launch_targets": {
+    "present": 7,
+    "missing": []
+  },
+  "game_dom_id_references": {
+    "missing": []
+  },
+  "rune_cast_animation_frames": {
+    "present": 8,
+    "total": 8
+  },
+  "shared_automation_helper": "save/load, track, hidden-page pause and easing self-test passed",
+  "reduced_motion": "respects prefers-reduced-motion",
+  "real_browser_qa": "blocked by environment administrator policy (ERR_BLOCKED_BY_ADMINISTRATOR); manual Android/desktop QA remains required",
+  "cloud_sync": false
+}
