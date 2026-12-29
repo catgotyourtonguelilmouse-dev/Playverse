@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#0b101d"><title>Hexfront Tactics — Playverse</title>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#131b2b;--line:#35506a;--cyan:#75e5ef;--gold:#ffcf80;--purple:#c49aff;--muted:#a9bacb}*{box-sizing:border-box}body{margin:0;padding:16px;background:linear-gradient(180deg,#0a1221,#090b15);color:#f3f7ff;font:14px/1.45 system-ui,Segoe UI,sans-serif;display:flex;justify-content:center}.wrap{width:min(1200px,100%)}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.brand{font-weight:950;letter-spacing:.04em}.brand em{font-style:normal;color:var(--cyan);font-size:11px}.back{color:#c3d6e8;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:12px}.panel{border:1px solid #35516b;background:linear-gradient(145deg,#17263a,#0d1421);border-radius:18px;padding:14px;box-shadow:0 20px 70px #0009}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.title{font-size:clamp(24px,4vw,36px);font-weight:950;letter-spacing:-.05em}.sub{color:#a7bacd;font-size:12px}.hud{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.stat{background:#0b1524;border:1px solid #2e465d;border-radius:10px;padding:6px 10px;min-width:72px}.stat small{display:block;color:#9eb4c9;font-size:9px;text-transform:uppercase;letter-spacing:.1em}.stat b{font-size:17px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:12px}.stage{position:relative;border:1px solid #37566e;border-radius:14px;overflow:hidden;background:#0a1321}canvas{display:block;width:100%;height:auto;touch-action:manipulation}.side{background:#0c1625;border:1px solid #2f4d65;border-radius:13px;padding:13px}.side h3{margin:0 0 7px;font-size:14px}.side p{color:#a8bbce;font-size:11px;line-height:1.55}.unit-card{padding:10px;border:1px solid #3b5d77;border-radius:10px;background:#12243a;margin:9px 0}.unit-card strong{display:block;font-size:13px}.unit-card small{color:#9db6ca}.bar{height:6px;background:#26384d;border-radius:10px;overflow:hidden;margin-top:7px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#61dfc7,#a9f49c)}.btnrow{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.btn{border:1px solid #547593;background:linear-gradient(135deg,#203b55,#16263a);color:#eff8ff;border-radius:9px;padding:9px 11px;font-weight:850;font-size:11px}.btn.primary{border-color:#86dfe9;background:linear-gradient(120deg,#17677c,#394f87)}.btn:disabled{opacity:.35;cursor:not-allowed}.btn:focus-visible{outline:2px solid #fff3a8;outline-offset:2px}.unit-card{background:linear-gradient(145deg,#172e47,#111f32);box-shadow:inset 0 0 20px #0005}.note{min-height:34px;color:#c2d5e7;font-size:11px;padding:8px 2px}.legend{display:flex;gap:9px;flex-wrap:wrap;color:#a8bacd;font-size:10px;margin-top:8px}.dot{display:inline-block;width:8px;height:8px;border-radius:3px;margin-right:4px}.overlay{position:absolute;inset:0;background:#07101bd9;display:grid;place-items:center;padding:18px}.overlay.hidden{display:none}.dialog{width:min(460px,100%);background:#14263a;border:1px solid #6b95b2;border-radius:16px;padding:22px;text-align:center;box-shadow:0 20px 80px #000b}.dialog h2{margin:0 0 8px;font-size:28px}.dialog p{color:#c3d2e0;font-size:12px}.sound{border:1px solid #49627c;background:#101d2d;color:#c7e4f2;border-radius:8px;padding:7px 9px;font-size:10px;font-weight:900}.full{display:inline-flex;align-items:center;gap:6px;border:1px solid #5b7d99;background:#111f30;color:#d9ecfb;border-radius:8px;padding:7px 9px;font-size:10px;font-weight:900}.full svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}.stage:fullscreen{width:100vw;height:100vh;border:0;border-radius:0;background:#08111e;display:grid;place-items:center}.stage:fullscreen canvas{height:100vh;width:100vw;object-fit:contain}.stage:fullscreen .overlay{position:absolute}.stage:fullscreen .overlay.hidden{display:none}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr;gap:8px}.side h3,.side>p,.unit-card,.btnrow,.note{grid-column:span 2}}@media(max-width:600px){body{padding:7px}.panel{padding:8px}.side{grid-template-columns:1fr}.side h3,.side>p,.unit-card,.btnrow,.note{grid-column:auto}.stat{min-width:60px}.stat b{font-size:14px}}
+html:fullscreen body{padding:0;display:block;background:#080e18}html:fullscreen .wrap{width:100%;max-width:none;padding:10px}html:fullscreen .panel{min-height:calc(100vh - 20px)}
+
+/* v8.1 mobile fullscreen: keep the canvas at its real aspect ratio. */
+html:fullscreen{background:#070b15!important}
+html:fullscreen body{
+  box-sizing:border-box!important;margin:0!important;padding:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))!important;
+  width:100%!important;min-height:100dvh!important;height:auto!important;overflow:auto!important;display:block!important
+}
+html:fullscreen .wrap{width:100%!important;max-width:1200px!important;min-height:0!important;height:auto!important;margin:0 auto!important;padding:0!important}
+html:fullscreen .panel{width:100%!important;min-height:0!important;height:auto!important;max-height:none!important}
+html:fullscreen .layout{min-height:0!important;height:auto!important}
+html:fullscreen .stage{
+  width:100%!important;min-height:0!important;height:auto!important;max-height:none!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important
+}
+html:fullscreen .stage canvas,html:fullscreen canvas{
+  display:block!important;width:auto!important;height:auto!important;min-height:0!important;
+  max-width:100%!important;max-height:calc(100dvh - 190px)!important;
+  object-fit:contain!important;object-position:center!important;margin:0 auto!important;flex:none!important
+}
+html:fullscreen .side>p{display:none!important}
+html:fullscreen .legend{display:none!important}
+@media(max-width:700px){
+  html:fullscreen body{padding:6px!important}
+  html:fullscreen .panel{padding:7px!important}
+  html:fullscreen .head{gap:6px!important;flex-wrap:wrap!important}
+  html:fullscreen .hud{gap:5px!important}
+  html:fullscreen .stat{min-width:0!important;padding:5px 7px!important}
+  html:fullscreen .stat b{font-size:13px!important}
+  html:fullscreen .stage{border-radius:10px!important}
+  html:fullscreen .actions .btn,html:fullscreen .btnrow .btn{min-height:40px!important}
+}
+
+</style></head><body><main class="wrap"><div class="top"><div class="brand">PLAYVERSE <em>/ TACTICAL ORIGINAL</em></div><a class="back" href="../../index.html" target="_top">← LIBRARY</a></div><section class="panel"><div class="head"><div><div class="title">HEXFRONT TACTICS</div><div class="sub">Command the line. Control the beacons. Break the enemy formation.</div></div><div class="hud"><div class="stat"><small>Round</small><b id="round">1</b></div><div class="stat"><small>Allies</small><b id="allies">3</b></div><div class="stat"><small>Enemies</small><b id="enemies">4</b></div><div class="stat"><small>Beacons</small><b id="beacons">0 / 2</b></div><button class="sound" id="sound">SFX ON</button><button class="full" id="fullscreen"><svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M3 16v5h5m13-5v5h-5"/></svg><span>FULLSCREEN</span></button></div></div>
+<div class="layout"><div><div class="stage" id="stage"><canvas id="board" width="1000" height="700"></canvas><div class="overlay" id="overlay"><div class="dialog"><h2 id="overlayTitle">THE BROKEN FRONT</h2><p id="overlayText">A turn-based tactical battle. Select a unit, spend its 2 action points to move and attack, use cover, and hold both energy beacons. Defeat the enemy commander or hold both beacons for two rounds. Tap a unit, then tap a highlighted tile or enemy.</p><button class="btn primary" id="start">DEPLOY SQUAD</button></div></div></div><div class="legend"><span><i class="dot" style="background:#64dcbb"></i>Movement</span><span><i class="dot" style="background:#ff8585"></i>Enemy target</span><span><i class="dot" style="background:#ffd47d"></i>Cover</span><span><i class="dot" style="background:#79edff"></i>Beacon</span></div></div>
+<aside class="side"><h3 id="unitName">Select a unit</h3><p id="unitDesc">Your squad acts together. Each unit has 2 AP per round. Moving and attacking each cost 1 AP.</p><div class="unit-card"><strong id="unitStats">Squad briefing</strong><small id="unitRole">Vanguard · Ranger · Arcanist</small><div class="bar"><i id="unitHp" style="width:100%"></i></div></div><div class="btnrow"><button class="btn primary" id="ability" disabled>UNIT ABILITY</button><button class="btn" id="endTurn">END ROUND ↗</button><button class="btn" id="restart">RESTART</button></div><div class="note" id="note">Tip: Cover halves incoming damage. Occupying a beacon repairs all allies at the end of your round.</div><p><b>Command rules</b><br>• Move up to 2 tiles with one AP.<br>• Attack within the unit's range with one AP.<br>• Arcanist burst damages a 3×3 area.<br>• Ranger volley hits a row or column.<br>• Vanguard guard halves the next hit.</p></aside></div></section></main>
+<script>
+const canvas=document.getElementById('board'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id),W=canvas.width,H=canvas.height,COLS=9,ROWS=7,TW=102,TH=83,OX=42,OY=45;
+let art=new Image();art.src='../../assets/backgrounds/hexfront-field.webp';const squadArt={vanguard:new Image(),ranger:new Image(),mage:new Image(),raider:new Image(),stalker:new Image(),warden:new Image(),captain:new Image()};squadArt.vanguard.src='../../assets/sprites/hex-vanguard.png';squadArt.ranger.src='../../assets/sprites/hex-ranger.png';squadArt.mage.src='../../assets/sprites/hex-arcanist.png';squadArt.raider.src='../../assets/sprites/star-wisp.png';squadArt.stalker.src='../../assets/sprites/star-brute.png';squadArt.warden.src='../../assets/sprites/vault-warden.png';squadArt.captain.src='../../assets/sprites/star-commander.png';let sfxOn=true,ac=null,state='ready',round=1,selected=null,units=[],walls=new Set(),cover=new Set(),beaconCells=[[4,1],[4,5]],hold=0,beaconCount=0,mode='command',fx=[],msg='Choose a unit to command.',raf=0;
+function sound(f=440,d=.09){if(!sfxOn)return;try{let A=window.AudioContext||window.webkitAudioContext;ac=ac||new A();if(ac.state==='suspended')ac.resume();let o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type='triangle';g.gain.value=.035;g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+const make=(id,name,team,type,x,y,hp,atk,range,color)=>({id,name,team,type,x,y,hp,maxHp:hp,atk,range,color,ap:2,guard:0,ability:0});
+function reset(){round=1;selected=null;hold=0;beaconCount=0;mode='command';fx=[];walls=new Set(['3,1','3,2','3,4','5,2','5,4','6,4']);cover=new Set(['2,2','2,4','6,2','7,4']);units=[make('v','Vanguard','ally','vanguard',1,1,21,5,1,'#62d9c8'),make('r','Ranger','ally','ranger',1,3,18,4,3,'#7cd6ff'),make('a','Arcanist','ally','mage',1,5,16,5,2,'#c39aff'),make('s1','Raider','enemy','raider',7,1,7,1,1,'#ff987e'),make('s2','Stalker','enemy','stalker',7,5,6,1,2,'#f28aab'),make('s3','Warden','enemy','warden',8,3,10,2,2,'#ffbd76'),make('boss','War Captain','enemy','captain',7,3,14,2,2,'#ff6e96')];state='playing';$('overlay').classList.add('hidden');msg='Select an ally, then click a highlighted tile or enemy.';units.forEach(u=>u.ap=2);hud();draw()}
+function hud(){ $('round').textContent=round;$('allies').textContent=units.filter(u=>u.team==='ally').length;$('enemies').textContent=units.filter(u=>u.team==='enemy').length;$('beacons').textContent=beaconCount+' held · '+hold+'/2';const u=units.find(x=>x.id===selected);$('unitName').textContent=u?u.name:'Select a unit';$('unitDesc').textContent=u?`${u.type.toUpperCase()} · ${u.ap} action points remaining`:'Your squad acts together. Each unit has 2 AP per round.';$('unitStats').textContent=u?`HP ${u.hp}/${u.maxHp} · ATK ${u.atk} · RNG ${u.range}`:'Squad briefing';$('unitRole').textContent=u?`Position ${u.x+1}, ${u.y+1}${cover.has(u.x+','+u.y)?' · In cover':''}`:'Vanguard · Ranger · Arcanist';$('unitHp').style.width=(u?u.hp/u.maxHp*100:100)+'%';$('ability').disabled=!u||u.ap<1||u.team!=='ally';$('note').textContent=msg}
+function inside(x,y){return x>=0&&y>=0&&x<COLS&&y<ROWS}function unitAt(x,y){return units.find(u=>u.x===x&&u.y===y)}function key(x,y){return x+','+y}function distance(a,b){return Math.abs(a.x-b.x)+Math.abs(a.y-b.y)}
+function pathDistance(x,y,max=2){let q=[[x,y,0]],seen=new Set([key(x,y)]),out=[];while(q.length){let [cx,cy,d]=q.shift();if(d>0)out.push([cx,cy,d]);if(d===max)continue;for(let [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){let nx=cx+dx,ny=cy+dy,k=key(nx,ny);if(!inside(nx,ny)||seen.has(k)||walls.has(k)||unitAt(nx,ny))continue;seen.add(k);q.push([nx,ny,d+1])}}return out}
+function inRange(u,v){return distance(u,v)<=u.range}
+function doMove(u,x,y){if(u.ap<1)return;let p=pathDistance(u.x,u.y,2).find(a=>a[0]===x&&a[1]===y);if(!p)return;u.x=x;u.y=y;u.ap--;sound(360,.07);if(beaconCells.some(b=>b[0]===x&&b[1]===y))msg=u.name+' secured an energy beacon.';else msg=u.name+' repositioned.';selected=u.id;hud();draw()}
+function attack(u,v,bonus=0){if(u.ap<1||!inRange(u,v))return false;let dmg=u.atk+bonus;if(cover.has(v.x+','+v.y))dmg=Math.ceil(dmg*.55);v.hp-=dmg;u.ap--;sound(220,.11);burst(v.x,v.y,v.color);msg=`${u.name} hit ${v.name} for ${dmg}.`;if(v.hp<=0){msg+=` ${v.name} defeated.`;units=units.filter(x=>x!==v);if(v.id==='boss'){win(true);return true}}selected=u.id;hud();draw();return true}
+function burst(x,y,color){fx.push({x,y,color,t:20})}
+function useAbility(){let u=units.find(x=>x.id===selected);if(!u||u.ap<1)return;if(u.type==='vanguard'){u.guard=2;u.ap--;msg='Vanguard raised a guard stance. Next hit is reduced by half.'}else if(u.type==='ranger'){let targets=units.filter(v=>v.team==='enemy'&&(v.x===u.x||v.y===u.y)&&distance(u,v)<=4);if(!targets.length){msg='No enemy in the volley lane. Reposition first.';hud();return}u.ap--;targets.forEach(v=>{v.hp-=Math.ceil(u.atk*.75);if(v.hp<=0)units=units.filter(x=>x!==v)});msg='Ranger fired a piercing lane volley.';sound(520,.15);if(!units.some(v=>v.id==='boss'))win(true)}else{let target=units.filter(v=>v.team==='enemy').sort((a,b)=>distance(u,a)-distance(u,b))[0];if(!target||distance(u,target)>3){msg='No enemy close enough for Arcane Burst.';hud();return}let tx=target.x,ty=target.y;units.filter(v=>v.team==='enemy'&&Math.abs(v.x-tx)<=1&&Math.abs(v.y-ty)<=1).forEach(v=>{v.hp-=5;if(v.hp<=0)units=units.filter(x=>x!==v)});u.ap--;msg='Arcane Burst detonated across a 3×3 area.';sound(720,.2);if(!units.some(v=>v.id==='boss'))win(true)}hud();draw()}
+$('ability').onclick=useAbility;
+function enemyTurn(){
+ state='enemy';selected=null;msg='Enemy commanders are taking their turn…';hud();draw();
+ let list=units.filter(u=>u.team==='enemy'),attacksThisRound=0;
+ for(let e of list){
+  if(!units.includes(e))continue;
+  let allies=units.filter(u=>u.team==='ally');if(!allies.length)break;
+  allies.sort((a,b)=>distance(e,a)-distance(e,b));let target=allies[0];
+  if(inRange(e,target)){
+   if(attacksThisRound<2){
+    let dmg=Math.max(1,Math.ceil(e.atk*.7));
+    if(cover.has(target.x+','+target.y))dmg=Math.max(1,Math.ceil(dmg*.55));
+    if(target.guard>0){dmg=Math.max(1,Math.ceil(dmg*.5));target.guard=0}
+    target.hp-=dmg;attacksThisRound++;burst(target.x,target.y,'#ff7587');sound(150,.08);
+    if(target.hp<=0)units=units.filter(u=>u!==target);
+   }
+  }else{
+   let opts=pathDistance(e.x,e.y,1);
+   opts.sort((a,b)=>distance({x:a[0],y:a[1]},target)-distance({x:b[0],y:b[1]},target));
+   if(opts[0]){e.x=opts[0][0];e.y=opts[0][1]}
+  }
+ }
+ units=units.filter(u=>u.hp>0);
+ if(!units.some(u=>u.team==='ally')){win(false);return}
+ round++;units.filter(u=>u.team==='ally').forEach(u=>{u.ap=2;u.hp=Math.min(u.maxHp,u.hp+2)});
+ let occupied=beaconCells.filter(b=>units.some(u=>u.team==='ally'&&u.x===b[0]&&u.y===b[1])).length;
+ beaconCount=occupied;
+ if(occupied>0){units.filter(u=>u.team==='ally').forEach(u=>u.hp=Math.min(u.maxHp,u.hp+occupied));msg='Beacon energy restored '+occupied+' HP to each ally.'}
+ if(occupied===2)hold++;else hold=0;
+ if(hold>=2){win(true);return}
+ state='playing';selected=null;msg=`Round ${round}. ${occupied} beacon(s) held. Allies recover 2 HP each round.`;hud();draw()
+}
+$('endTurn').onclick=enemyTurn;
+function win(ok){state=ok?'won':'lost';$('overlayTitle').textContent=ok?'FRONTLINE SECURED':'SQUAD ELIMINATED';$('overlayText').textContent=ok?'Victory. Your squad broke the enemy command and secured the frontier.':'Your squad has fallen. Change your formation, use cover and focus fire next time.';$('start').textContent='DEPLOY AGAIN';$('overlay').classList.remove('hidden');sound(ok?780:100);hud()}
+function clickAt(e){if(state!=='playing')return;let r=canvas.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*W),y=Math.floor((e.clientY-r.top)/r.height*H),c=Math.floor((x-OX)/TW),rr=Math.floor((y-OY)/TH);if(!inside(c,rr))return;let hit=unitAt(c,rr),sel=units.find(u=>u.id===selected);if(hit&&hit.team==='ally'){selected=hit.id;msg=`${hit.name} selected · ${hit.ap} AP. Choose a tile or target.`;hud();draw();return}if(!sel)return;if(hit&&hit.team==='enemy'){if(inRange(sel,hit))attack(sel,hit);else{msg='Target is outside attack range.';hud()}return}doMove(sel,c,rr)}
+canvas.addEventListener('pointerdown',clickAt);$('start').onclick=reset;$('restart').onclick=reset;$('sound').onclick=()=>{$('sound').textContent=sfxOn?'SFX OFF':'SFX ON';sfxOn=!sfxOn};
+$('fullscreen').onclick=()=>toggleFullscreen(document.documentElement);function toggleFullscreen(el){if(!document.fullscreenElement){(el||document.documentElement).requestFullscreen?.().catch(()=>{})}else document.exitFullscreen?.()}document.addEventListener('fullscreenchange',()=>{$('fullscreen').querySelector('span').textContent=document.fullscreenElement?'EXIT FULLSCREEN':'FULLSCREEN'});window.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='f'&&!e.repeat)toggleFullscreen(document.documentElement)});
+function draw(){ctx.clearRect(0,0,W,H);if(art.complete&&art.naturalWidth){ctx.drawImage(art,0,0,W,H)}else{ctx.fillStyle='#192e42';ctx.fillRect(0,0,W,H)}let veil=ctx.createLinearGradient(0,0,0,H);veil.addColorStop(0,'#07111d88');veil.addColorStop(1,'#070d18dd');ctx.fillStyle=veil;ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(OX,OY);let sel=units.find(u=>u.id===selected);let moves=sel&&sel.team==='ally'?pathDistance(sel.x,sel.y,2):[];for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){let px=x*TW,py=y*TH,k=key(x,y);let beacon=beaconCells.some(b=>b[0]===x&&b[1]===y);ctx.fillStyle=((x+y)%2)?'#18334b99':'#12273caa';ctx.fillRect(px+1,py+1,TW-2,TH-2);ctx.strokeStyle='#9ac7e344';ctx.lineWidth=1;ctx.strokeRect(px+1,py+1,TW-2,TH-2);if(beacon){ctx.fillStyle='#5ce9ff27';ctx.fillRect(px+4,py+4,TW-8,TH-8);ctx.strokeStyle='#74f0ff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(px+TW/2,py+TH/2,19,0,7);ctx.stroke();ctx.fillStyle='#a8faff';ctx.font='bold 20px system-ui';ctx.textAlign='center';ctx.fillText('✦',px+TW/2,py+TH/2+7)}if(cover.has(k)){ctx.fillStyle='#7e6a4e';ctx.beginPath();ctx.roundRect(px+24,py+26,54,30,7);ctx.fill();ctx.fillStyle='#d5b77c';ctx.fillRect(px+31,py+22,40,7)}if(walls.has(k)){ctx.fillStyle='#273648';ctx.beginPath();ctx.roundRect(px+10,py+10,TW-20,TH-20,9);ctx.fill();ctx.strokeStyle='#9bb4c2';ctx.strokeRect(px+10,py+10,TW-20,TH-20)}if(moves.some(v=>v[0]===x&&v[1]===y)){ctx.fillStyle='#61e4bc35';ctx.fillRect(px+2,py+2,TW-4,TH-4);ctx.strokeStyle='#7df5d0';ctx.strokeRect(px+4,py+4,TW-8,TH-8)}}for(let u of units){let px=u.x*TW+TW/2,py=u.y*TH+TH/2;ctx.save();ctx.shadowBlur=u.id==='boss'?24:14;ctx.shadowColor=u.color;let sprite=squadArt[u.type];if(sprite&&sprite.complete&&sprite.naturalWidth){ctx.drawImage(sprite,px-30,py-39,60,74)}else{ctx.fillStyle=u.color;ctx.beginPath();ctx.arc(px,py,23,0,7);ctx.fill();ctx.fillStyle='#101522';ctx.beginPath();ctx.arc(px,py,16,0,7);ctx.fill()}ctx.shadowBlur=0;ctx.fillStyle='#07101c';ctx.fillRect(px-24,py+29,48,5);ctx.fillStyle=u.team==='ally'?'#69e7c7':'#ff8294';ctx.fillRect(px-24,py+29,48*Math.max(0,u.hp/u.maxHp),5);if(u.id===selected){ctx.strokeStyle='#fff2a1';ctx.lineWidth=3;ctx.beginPath();ctx.arc(px,py+1,34,0,7);ctx.stroke()}ctx.restore()}ctx.restore();for(let f of fx){ctx.globalAlpha=Math.max(0,f.t/20);ctx.strokeStyle=f.color;ctx.lineWidth=3;ctx.beginPath();ctx.arc(OX+f.x*TW+TW/2,OY+f.y*TH+TH/2,(20-f.t)*3+5,0,7);ctx.stroke();f.t--}fx=fx.filter(f=>f.t>0);if(state==='playing')requestAnimationFrame(()=>{if(fx.length)draw()})}
+$('start').onclick=reset;draw();
+</script>
+<script>
+/* Fit the actual game canvas into the fullscreen viewport without stretching it. */
+(function(){
+  const gameCanvas=document.querySelector('canvas');
+  function fitPlayverseFullscreen(){
+    if(!gameCanvas)return;
+    const isPageFullscreen=!!document.fullscreenElement;
+    if(!isPageFullscreen){gameCanvas.style.width='';gameCanvas.style.height='';return;}
+    const ratio=(gameCanvas.width||960)/(gameCanvas.height||600);
+    const safeWidth=Math.max(180,window.innerWidth-16);
+    const safeHeight=Math.max(180,window.innerHeight-Math.min(260,window.innerHeight*.33));
+    const fittedWidth=Math.min(safeWidth,safeHeight*ratio);
+    gameCanvas.style.width=Math.round(fittedWidth)+'px';
+    gameCanvas.style.height=Math.round(fittedWidth/ratio)+'px';
+    document.documentElement.scrollTop=0;
+    if(document.body)document.body.scrollTop=0;
+  }
+  document.addEventListener('fullscreenchange',()=>requestAnimationFrame(fitPlayverseFullscreen));
+  window.addEventListener('resize',fitPlayverseFullscreen,{passive:true});
+})();
+</script>
+
+</body></html>
