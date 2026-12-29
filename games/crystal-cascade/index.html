@@ -1,0 +1,133 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Crystal Cascade · Playverse</title><style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#100b20c9,#100b20ed),url('../../assets/backgrounds/crystal-cavern.webp') center/cover fixed;color:#fff8ff;font:14px/1.4 system-ui,Segoe UI,sans-serif;padding:15px;display:flex;justify-content:center;min-height:100vh}.wrap{width:min(990px,100%)}.top{display:flex;justify-content:space-between;margin-bottom:11px}.brand{font-weight:950;letter-spacing:.06em}.brand em{font-style:normal;color:#e4a8ff}.back{color:#f0d2ff;text-decoration:none;border:1px solid #684b7d;border-radius:10px;padding:8px 12px;font-size:12px}.panel{background:linear-gradient(145deg,#241735,#100c1e);border:1px solid #65477d;border-radius:20px;padding:16px;box-shadow:0 22px 70px #0009}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.title{font-size:clamp(24px,4vw,36px);font-weight:1000;letter-spacing:-.06em}.sub{font-size:12px;color:#c4add0}.hud{display:flex;gap:7px;flex-wrap:wrap}.stat{background:#100b1b;border:1px solid #563969;border-radius:10px;padding:6px 10px;min-width:72px}.stat small{display:block;font-size:9px;color:#b69ac5;text-transform:uppercase;letter-spacing:.1em}.stat b{font-size:17px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:15px;align-items:start}.board-shell{position:relative;border:1px solid #805ba0;background:linear-gradient(#150c22a8,#150c22d4),url('../../assets/backgrounds/crystal-cavern.webp') center/cover;border-radius:17px;padding:10px;box-shadow:inset 0 0 32px #c46aff16}.board{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;aspect-ratio:1}.tile{position:relative;min-width:0;min-height:0;border:1px solid #ffffff20;border-radius:11px;background:linear-gradient(145deg,#48305e,#21142f);box-shadow:inset 0 2px 7px #ffffff18,0 5px 9px #0005;cursor:pointer;display:grid;place-items:center;padding:3px;transition:transform .14s,filter .14s}.tile:before{content:"";position:absolute;inset:3px;border-radius:8px;background:linear-gradient(145deg,#ffffff18,transparent 55%)}.tile:hover{filter:brightness(1.3);transform:translateY(-2px)}.tile.selected{outline:3px solid #ffe6a4;outline-offset:1px;transform:scale(.92);filter:brightness(1.35)}.tile svg{width:90%;height:90%;position:relative;filter:drop-shadow(0 4px 5px #0008)}.tile.empty{opacity:0;pointer-events:none}.tile.special{box-shadow:inset 0 0 0 2px #fff3a5,0 0 17px #e6a3ff88;animation:specialPulse 1.45s ease-in-out infinite alternate}.tile.special svg{filter:drop-shadow(0 0 9px #fff1bd) drop-shadow(0 4px 5px #0008)}@keyframes specialPulse{from{filter:brightness(1)}to{filter:brightness(1.35)}}.tile.clearing{animation:pop .18s ease-out forwards}@keyframes pop{to{transform:scale(1.4);opacity:0;filter:brightness(2)}}.side{background:#130d20;border:1px solid #563869;border-radius:15px;padding:13px}.side h3{font-size:12px;letter-spacing:.1em;margin:0 0 10px}.goal{font-size:13px;color:#f2d2ff;font-weight:900}.progress{height:9px;background:#342341;border-radius:99px;overflow:hidden;margin:7px 0 14px}.progress i{display:block;height:100%;background:linear-gradient(90deg,#a65aff,#f17acb);width:0;transition:width .2s}.side p{font-size:11px;color:#bba8c8}.boosters{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0}.boost{border:1px solid #694986;background:#291c39;color:white;border-radius:10px;padding:9px 5px;font-weight:850;font-size:10px}.boost:disabled{opacity:.35;cursor:not-allowed}.boost b{display:grid;place-items:center;margin-bottom:3px}.boost svg{width:20px;height:20px;fill:none;stroke:#f0d7ff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #c18cff88)}.message{min-height:28px;text-align:center;margin-top:10px;font-size:11px;color:#edceff}.btn{width:100%;border:0;background:linear-gradient(100deg,#a456ee,#e46acb);color:white;font-weight:950;border-radius:10px;padding:10px;margin-top:7px}.secondary{background:#342344;border:1px solid #76518f}.hint{text-align:center;color:#b79fc6;font-size:11px;margin:12px 0 0}
+@media(max-width:720px){body{padding:7px}.panel{padding:8px}.layout{grid-template-columns:1fr}.board-shell{padding:6px}.board{gap:4px}.tile{border-radius:7px;padding:1px}.tile:before{inset:2px}.side{display:grid;grid-template-columns:1fr 1fr;gap:7px}.side h3,.goal,.progress,.side p,.boosters,.message,.side .btn{grid-column:span 2}.stat{min-width:56px;padding:5px 7px}.stat b{font-size:14px}}
+
+.stat small{display:flex;align-items:center;gap:5px;font-weight:850}
+.stat small svg{width:12px;height:12px;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;color:#d4a9ff;filter:drop-shadow(0 0 4px #a66cff88)}
+.stage canvas{image-rendering:auto}
+
+
+.sound-toggle{display:inline-flex;align-items:center;gap:6px;border:1px solid #6b4b8a;background:linear-gradient(145deg,#241632,#12101f);color:#e8d5ff;border-radius:10px;padding:7px 10px;font-size:10px;font-weight:900;letter-spacing:.04em}
+.sound-toggle svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sound-toggle.off{opacity:.55;color:#aaa}
+
+
+.fullscreen-btn{display:inline-flex;align-items:center;gap:5px;border:1px solid #6b5887;background:linear-gradient(145deg,#241632,#12101f);color:#e8d5ff;border-radius:10px;padding:7px 9px;font-size:10px;font-weight:950;letter-spacing:.04em}.fullscreen-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}html:fullscreen body{padding:7px!important;display:block!important;background:#080914!important}html:fullscreen .wrap{width:100%;max-width:none}html:fullscreen .panel{min-height:calc(100vh - 14px)}html:fullscreen .stage{min-height:calc(100vh - 190px)}html:fullscreen .stage canvas{min-height:calc(100vh - 190px);object-fit:contain}
+
+/* v8.1 mobile fullscreen: keep the canvas at its real aspect ratio. */
+html:fullscreen{background:#070b15!important}
+html:fullscreen body{
+  box-sizing:border-box!important;margin:0!important;padding:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))!important;
+  width:100%!important;min-height:100dvh!important;height:auto!important;overflow:auto!important;display:block!important
+}
+html:fullscreen .wrap{width:100%!important;max-width:1200px!important;min-height:0!important;height:auto!important;margin:0 auto!important;padding:0!important}
+html:fullscreen .panel{width:100%!important;min-height:0!important;height:auto!important;max-height:none!important}
+html:fullscreen .layout{min-height:0!important;height:auto!important}
+html:fullscreen .stage{
+  width:100%!important;min-height:0!important;height:auto!important;max-height:none!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important
+}
+html:fullscreen .stage canvas,html:fullscreen canvas{
+  display:block!important;width:auto!important;height:auto!important;min-height:0!important;
+  max-width:100%!important;max-height:calc(100dvh - 190px)!important;
+  object-fit:contain!important;object-position:center!important;margin:0 auto!important;flex:none!important
+}
+html:fullscreen .side>p{display:none!important}
+html:fullscreen .legend{display:none!important}
+@media(max-width:700px){
+  html:fullscreen body{padding:6px!important}
+  html:fullscreen .panel{padding:7px!important}
+  html:fullscreen .head{gap:6px!important;flex-wrap:wrap!important}
+  html:fullscreen .hud{gap:5px!important}
+  html:fullscreen .stat{min-width:0!important;padding:5px 7px!important}
+  html:fullscreen .stat b{font-size:13px!important}
+  html:fullscreen .stage{border-radius:10px!important}
+  html:fullscreen .actions .btn,html:fullscreen .btnrow .btn{min-height:40px!important}
+}
+
+</style></head><body><main class="wrap"><div class="top"><div class="brand">PLAYVERSE <em>/ ORIGINALS · V7</em></div><a class="back" href="../../index.html" target="_top">← Library</a></div><section class="panel"><div class="head"><div><div class="title">CRYSTAL CASCADE</div><div class="sub">Create the chain. Awaken the rare crystals.</div></div><div class="hud"><div class="stat"><small><svg viewBox="0 0 24 24"><path d="m12 2 3 6.4 7 .9-5.1 4.8 1.3 6.8-6.2-3.3-6.2 3.3 1.3-6.8L2 9.3l7-.9Z"/></svg>Score</small><b id="score">0</b></div><div class="stat"><small><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Moves</small><b id="moves">25</b></div><div class="stat"><small><svg viewBox="0 0 24 24"><path d="M5 4h14v4a7 7 0 0 1-14 0ZM8 21h8m-4-4v4"/></svg>Best</small><b id="best">0</b></div><div class="stat"><small><svg viewBox="0 0 24 24"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"/></svg>Combo</small><b id="combo">x1</b></div><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/></svg><span>SFX ON</span></button><button class="fullscreen-btn" id="fullscreenBtn" type="button" aria-label="Enter fullscreen"><svg viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg><span>FULL</span></button></div></div><div class="layout"><div><div class="board-shell"><div class="board" id="board" aria-label="Crystal match-three puzzle"></div></div><div class="message" id="message">Swap adjacent crystals. Make 3 or more to score and trigger cascades.</div></div><aside class="side"><h3>MISSION</h3><div class="goal">Reach 3,200 points</div><div class="progress"><i id="progress"></i></div><p>Match 4 to forge a line breaker, 5 to create a prism, or 6+ to awaken a nova crystal that blasts a 3×3 area. Cascades multiply your score.</p><div class="boosters"><button class="boost" id="hammer"><b><svg viewBox="0 0 24 24"><path d="m14 4 6 6-4 4-6-6zM4 20l9-9 3 3-9 9z"/></svg></b>HAMMER · 1</button><button class="boost" id="shuffle"><b><svg viewBox="0 0 24 24"><path d="M4 7h3c5 0 5 10 10 10h3m-4-4 4 4-4 4M4 17h3c2 0 3-2 4-4M16 3l4 4-4 4"/></svg></b>SHUFFLE · 1</button></div><p><b>Controls:</b> Tap or click two adjacent tiles. Boosters can be used once per round.</p><button class="btn" id="new">NEW ROUND</button></aside></div></section></main>
+<script>
+const $=id=>document.getElementById(id),N=8,types=['ruby','sapphire','emerald','amethyst','amber','rose'],colors={ruby:['#ff6c91','#9f183e','#ffe2eb'],sapphire:['#69d7ff','#1551ae','#e1f8ff'],emerald:['#75f2b1','#14775c','#e1fff0'],amethyst:['#d09aff','#7135bb','#f5e7ff'],amber:['#ffd36a','#b46a16','#fff3bd'],rose:['#ff9bdf','#a52e82','#ffe7f7']};const safeGet=k=>{try{return window.localStorage.getItem(k)}catch{return null}};const safeSet=(k,v)=>{try{window.localStorage.setItem(k,v)}catch{}};let board=[],selected=null,score=0,moves=25,best=Number(safeGet('pv_crystal_best_v6')||0),busy=false,over=false,combo=0,hammer=1,shuffle=1,lastSwap=null;
+$('best').textContent=best;
+
+let soundEnabled=true,audioCtx=null;
+function sfx(kind){
+ if(!soundEnabled)return;
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  audioCtx=audioCtx||new AC();if(audioCtx.state==='suspended')audioCtx.resume();
+  const presets={pickup:[720,.09,'sine',.045],hit:[145,.16,'sawtooth',.04],boost:[390,.22,'triangle',.04],magic:[640,.18,'sine',.045],level:[830,.25,'triangle',.05],match:[560,.11,'sine',.035],cascade:[880,.16,'triangle',.04],jump:[420,.08,'sine',.025]};
+  const [freq,duration,type,volume]=presets[kind]||presets.pickup;
+  const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+  osc.type=type;osc.frequency.setValueAtTime(freq,audioCtx.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(Math.max(60,freq*(kind==='hit'?.58:1.42)),audioCtx.currentTime+duration);
+  gain.gain.setValueAtTime(volume,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);
+  osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+duration);
+ }catch(e){}
+}
+function setSound(){soundEnabled=!soundEnabled;const b=document.getElementById('soundToggle');if(!b)return;b.classList.toggle('off',!soundEnabled);b.setAttribute('aria-pressed',String(soundEnabled));b.querySelector('span').textContent=soundEnabled?'SFX ON':'SFX OFF';if(soundEnabled)sfx('pickup')}
+
+document.getElementById('soundToggle').onclick=setSound;document.getElementById('fullscreenBtn').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{});else document.exitFullscreen?.()};document.addEventListener('fullscreenchange',()=>{let b=document.getElementById('fullscreenBtn');if(b){b.querySelector('span').textContent=document.fullscreenElement?'EXIT FULL':'FULL';b.setAttribute('aria-label',document.fullscreenElement?'Exit fullscreen':'Enter fullscreen')}});
+function gemSVG(type,special){
+ let [a,b,c]=colors[type],id=type+'-'+Math.random().toString(36).slice(2,7);
+ const facets=`<path d="M32 3 58 23 48 59 16 59 6 23Z" fill="url(#g-${id})" stroke="${c}" stroke-width="2.1"/><path d="M32 3 32 59 6 23Z" fill="#fff" opacity=".20"/><path d="m32 3 26 20-26 10Z" fill="#fff" opacity=".34"/><path d="M6 23 32 33 16 59Z" fill="#08051a" opacity=".12"/><path d="m58 23-26 10 16 26Z" fill="#fff" opacity=".14"/><path d="M16 59 32 33 48 59" fill="none" stroke="${c}" stroke-width="1.7" opacity=".9"/><path d="m13 23 19-17 19 17" stroke="#fff" stroke-width="1.7" fill="none" opacity=".68"/>`;
+ let specialLayer='';
+ if(special==='row')specialLayer='<path d="M4 31h56" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M7 31h50" stroke="#e5fcff" stroke-width="1.5" stroke-linecap="round"/>';
+ if(special==='column')specialLayer='<path d="M32 3v58" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M32 7v50" stroke="#e5fcff" stroke-width="1.5"/>';
+ if(special==='prism')specialLayer='<path d="m32 7 4 15 15 5-15 5-4 16-4-16-15-5 15-5Z" fill="#fff"/><circle cx="32" cy="27" r="4" fill="#fff8d8"/>';
+ if(special==='nova')specialLayer='<circle cx="32" cy="31" r="22" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/><path d="m32 2 5 19 19 5-19 5-5 20-5-20-19-5 19-5Z" fill="#fff"/><circle cx="32" cy="31" r="7" fill="#fff8ca"/>';
+ return `<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g-${id}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${c}"/><stop offset=".32" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><filter id="f-${id}" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.8" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path d="M32 1 61 22 49 61 15 61 3 22Z" fill="#fff" opacity=".08" filter="url(#f-${id})"/>${facets}${specialLayer}<circle cx="10" cy="10" r="1.8" fill="#fff" opacity=".9"/><circle cx="54" cy="13" r="1.3" fill="#fff" opacity=".8"/><path d="m8 48 2-4 2 4 4 2-4 2-2 4-2-4-4-2Z" fill="#fff" opacity=".7"/></svg>`;
+}
+function rand(n){return Math.floor(Math.random()*n)}function newTile(){return {type:types[rand(types.length)],special:null}}
+function matchAt(r,c){let v=board[r][c];if(!v)return [];let found=[[r,c]],run=[];for(let cc=c-1;cc>=0&&board[r][cc]?.type===v.type;cc--)run.push([r,cc]);for(let cc=c+1;cc<N&&board[r][cc]?.type===v.type;cc++)run.push([r,cc]);if(run.length>=2)found.push(...run);run=[];for(let rr=r-1;rr>=0&&board[rr][c]?.type===v.type;rr--)run.push([rr,c]);for(let rr=r+1;rr<N&&board[rr][c]?.type===v.type;rr++)run.push([rr,c]);if(run.length>=2)found.push(...run);return [...new Map(found.map(q=>[q.join(','),q])).values()]}
+function allMatches(){let set=new Map();for(let r=0;r<N;r++)for(let c=0;c<N;c++){let m=matchAt(r,c);if(m.length>=3)m.forEach(q=>set.set(q.join(','),q))}return [...set.values()]}
+function hasMove(){for(let r=0;r<N;r++)for(let c=0;c<N;c++)for(const [dr,dc] of [[1,0],[0,1]]){let rr=r+dr,cc=c+dc;if(rr>=N||cc>=N)continue;[board[r][c],board[rr][cc]]=[board[rr][cc],board[r][c]];let ok=allMatches().length>0;[board[r][c],board[rr][cc]]=[board[rr][cc],board[r][c]];if(ok)return true}return false}
+function makeBoard(){do{board=Array.from({length:N},()=>Array.from({length:N},newTile))}while(allMatches().length||!hasMove())}
+function render(){const root=$('board');root.innerHTML='';for(let r=0;r<N;r++)for(let c=0;c<N;c++){let v=board[r][c],b=document.createElement('button');b.className='tile'+(selected?.[0]===r&&selected?.[1]===c?' selected':'')+(v?.special?' special':'');b.innerHTML=v?gemSVG(v.type,v.special):'';b.setAttribute('aria-label',`${v?.type||'empty'} crystal row ${r+1} col ${c+1}`);b.onclick=()=>pick(r,c);root.appendChild(b)}$('score').textContent=score.toLocaleString();$('moves').textContent=moves;$('combo').textContent='x'+Math.max(1,combo);$('progress').style.width=Math.min(100,score/3200*100)+'%';$('hammer').disabled=hammer===0||busy||over;$('shuffle').disabled=shuffle===0||busy||over}
+function pick(r,c){if(busy||over)return;if(!selected){selected=[r,c];render();return}let [sr,sc]=selected;if(sr===r&&sc===c){selected=null;render();return}if(Math.abs(sr-r)+Math.abs(sc-c)!==1){selected=[r,c];render();return}selected=null;swap(sr,sc,r,c)}
+function swap(r1,c1,r2,c2){sfx('jump');busy=true;lastSwap=[r2,c2];[board[r1][c1],board[r2][c2]]=[board[r2][c2],board[r1][c1]];let m=allMatches();if(!m.length){setTimeout(()=>{sfx('hit');[board[r1][c1],board[r2][c2]]=[board[r2][c2],board[r1][c1]];lastSwap=null;busy=false;render();$('message').textContent='No match — try another adjacent swap.'},160);return}moves--;combo=0;resolve(0)}
+function expandSpecials(set){
+ const queue=[...set.values()],activated=new Set();
+ while(queue.length){
+   const [r,c]=queue.shift(),key=r+','+c;
+   if(activated.has(key))continue;activated.add(key);
+   const v=board[r][c];if(!v?.special)continue;
+   const add=(rr,cc)=>{if(rr<0||cc<0||rr>=N||cc>=N)return;const k=rr+','+cc;if(!set.has(k)){set.set(k,[rr,cc]);queue.push([rr,cc])}};
+   if(v.special==='row'){for(let cc=0;cc<N;cc++)add(r,cc)}
+   if(v.special==='column'){for(let rr=0;rr<N;rr++)add(rr,c)}
+   if(v.special==='prism'){for(let rr=0;rr<N;rr++)for(let cc=0;cc<N;cc++)if(board[rr][cc]?.type===v.type)add(rr,cc)}
+   if(v.special==='nova'){for(let rr=Math.max(0,r-1);rr<=Math.min(N-1,r+1);rr++)for(let cc=Math.max(0,c-1);cc<=Math.min(N-1,c+1);cc++)add(rr,cc)}
+ }
+ return set;
+}
+function resolve(chain){let matches=allMatches();if(!matches.length){busy=false;lastSwap=null;render();if(score>=3200){finish(true);return}if(moves<=0){finish(false);return}if(!hasMove()){makeBoard();render();$('message').textContent='The board had no moves — it has been refreshed.'}else $('message').textContent=chain?`Cascade x${chain+1}! Keep the chain alive.`:'Find your next match.';return}
+let set=new Map(matches.map(q=>[q.join(','),q]));expandSpecials(set);let cells=[...set.values()];let specialCell=null,specialType=null;if(chain===0&&lastSwap&&cells.length>=4){specialCell=lastSwap;specialType=cells.length>=6?'nova':cells.length>=5?'prism':(Math.random()<.5?'row':'column');set.delete(specialCell.join(','));cells=[...set.values()]}
+combo++;sfx(chain?'cascade':'match');let pts=cells.length*65*combo+(cells.length>=4?220*combo:0)+(cells.length>=5?500*combo:0);score+=pts;let allTiles=[...document.querySelectorAll('.tile')];cells.forEach(([r,c])=>{let el=allTiles[r*N+c];el?.classList.add('clearing')});$('message').textContent=`+${pts.toLocaleString()} points · chain x${combo}`;
+setTimeout(()=>{cells.forEach(([r,c])=>board[r][c]=null);if(specialCell){let [r,c]=specialCell;board[r][c]={type:board[r][c]?.type||'amethyst',special:specialType}}for(let c=0;c<N;c++){let col=[];for(let r=N-1;r>=0;r--)if(board[r][c])col.push(board[r][c]);while(col.length<N)col.push(newTile());for(let r=N-1,i=0;r>=0;r--,i++)board[r][c]=col[i]}render();setTimeout(()=>resolve(chain+1),110)},175)}
+function finish(win){over=true;sfx(win?'level':'hit');busy=false;if(score>best){best=score;safeSet('pv_crystal_best_v6',best);$('best').textContent=best}let stars=score>=6500?3:score>=5000?2:score>=3200?1:0;let rating='★'.repeat(stars)+'☆'.repeat(3-stars);$('message').textContent=win?`MISSION COMPLETE — ${score.toLocaleString()} points · ${rating}`:`OUT OF MOVES — ${score.toLocaleString()} points · ${rating}. Try again.`;$('new').textContent=win?'NEXT ROUND':'PLAY AGAIN'}
+$('hammer').onclick=()=>{if(hammer<=0||busy||over)return;let target=selected;if(!target){$('message').textContent='Select a crystal to smash with the hammer.';return}let [r,c]=target;score+=90;sfx('boost');board[r][c]=null;hammer=0;selected=null;busy=true;for(let cc=0;cc<N;cc++){let col=[];for(let rr=N-1;rr>=0;rr--)if(board[rr][cc])col.push(board[rr][cc]);while(col.length<N)col.push(newTile());for(let rr=N-1,i=0;rr>=0;rr--,i++)board[rr][cc]=col[i]}setTimeout(()=>{busy=false;resolve(0)},160)};
+$('shuffle').onclick=()=>{if(shuffle<=0||busy||over)return;shuffle=0;sfx('magic');selected=null;let flat=board.flat().sort(()=>Math.random()-.5);board=Array.from({length:N},(_,r)=>flat.slice(r*N,(r+1)*N));if(allMatches().length||!hasMove())makeBoard();render();$('message').textContent='The crystals have been reshuffled.'};
+function init(){score=0;moves=25;selected=null;busy=false;over=false;combo=0;hammer=1;shuffle=1;makeBoard();$('new').textContent='NEW ROUND';render();$('message').textContent='Reach 3,200 points. Match 4 for a line breaker, 5 for a prism, or 6+ for a nova burst.'}$('new').onclick=init;init();</script>
+<script>
+/* Fit the actual game canvas into the fullscreen viewport without stretching it. */
+(function(){
+  const gameCanvas=document.querySelector('canvas');
+  function fitPlayverseFullscreen(){
+    if(!gameCanvas)return;
+    const isPageFullscreen=!!document.fullscreenElement;
+    if(!isPageFullscreen){gameCanvas.style.width='';gameCanvas.style.height='';return;}
+    const ratio=(gameCanvas.width||960)/(gameCanvas.height||600);
+    const safeWidth=Math.max(180,window.innerWidth-16);
+    const safeHeight=Math.max(180,window.innerHeight-Math.min(260,window.innerHeight*.33));
+    const fittedWidth=Math.min(safeWidth,safeHeight*ratio);
+    gameCanvas.style.width=Math.round(fittedWidth)+'px';
+    gameCanvas.style.height=Math.round(fittedWidth/ratio)+'px';
+    document.documentElement.scrollTop=0;
+    if(document.body)document.body.scrollTop=0;
+  }
+  document.addEventListener('fullscreenchange',()=>requestAnimationFrame(fitPlayverseFullscreen));
+  window.addEventListener('resize',fitPlayverseFullscreen,{passive:true});
+})();
+</script>
+
+</body></html>
