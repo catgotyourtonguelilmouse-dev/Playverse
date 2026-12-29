@@ -1,3 +1,14 @@
-PLAYVERSE v8.1
-Fullscreen Canvas Fit · Hexfront Overlay Fix · Hexfront Difficulty Balance · Starhold Completion UI
+PLAYVERSE v9.0
+Graphics & Motion Upgrade
+- 8-frame Rune Raiders spellcasting sprite sequence
+- Illustrated enemy sprites in Rune Raiders and Vault of Echoes
+- Steering lean and perspective speed streaks in Neon Drift
+- Runner lean, landing squash, dash echoes and cloud parallax in Skybound Sprint
+- Interpolated squad movement and projectile travel in Hexfront Tactics
+- Interpolated dungeon steps, enemy movement and attack slash in Vault of Echoes
+- Turret recoil, animated enemy bob and projectile trails in Starhold Defense
+- Crystal Cascade staggered tile entrances and special-crystal pulse animations
+- Shared accessibility-aware motion preferences and reduced-motion CSS
+- Auto-pause for real-time games when the page is hidden
+- Local activity tracking and automatic puzzle/build-layout snapshots
 7 original browser games
