@@ -1,0 +1,160 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Rune Raiders · Playverse</title><style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#352052,#090812 60%);color:#f6f1ff;font:14px/1.4 system-ui,Segoe UI,sans-serif;padding:14px;display:flex;justify-content:center}.wrap{width:min(1080px,100%)}.top{display:flex;justify-content:space-between;margin-bottom:10px}.brand{font-weight:950;letter-spacing:.06em}.brand em{font-style:normal;color:#cb94ff}.back{color:#e0c4ff;text-decoration:none;border:1px solid #59406f;border-radius:10px;padding:8px 12px;font-size:12px}.panel{padding:14px;background:linear-gradient(145deg,#20142f,#0c0d19);border:1px solid #60447d;border-radius:19px;box-shadow:0 22px 70px #0009}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}.title{font-size:clamp(24px,4vw,36px);font-weight:1000;letter-spacing:-.06em}.sub{font-size:12px;color:#b8a9c9}.hud{display:flex;gap:7px;flex-wrap:wrap}.stat{background:#0e0a19;border:1px solid #48325c;border-radius:10px;padding:6px 10px;min-width:70px}.stat small{font-size:9px;display:block;color:#a893bd;text-transform:uppercase;letter-spacing:.1em}.stat b{font-size:17px}.stage{position:relative;border:1px solid #60477b;border-radius:14px;overflow:hidden;background:#0a0a15}canvas{display:block;width:100%;height:auto;touch-action:none}.overlay{position:absolute;inset:0;background:linear-gradient(90deg,#090711df,#09071266),url('../../assets/games/rune-raiders.webp') center/cover;display:grid;place-items:center;padding:15px}.overlay.hidden{display:none}.dialog{width:min(470px,100%);padding:21px;background:linear-gradient(145deg,#2c1b42,#110e1c);border:1px solid #b77cde;border-radius:17px;text-align:center;box-shadow:0 0 50px #9c58cf33}.dialog h2{margin:0 0 7px;font-size:28px}.dialog p{color:#cbbbd8;font-size:12px;margin:0 0 14px}.btn{background:linear-gradient(100deg,#8649e8,#d05dc9);border:0;border-radius:10px;color:white;font-weight:950;padding:11px 16px}.upgradeGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.upgrade{background:#2b2040;border:1px solid #765394;border-radius:11px;padding:10px;color:white;text-align:left;cursor:pointer}.upgrade:hover{background:#46305d;border-color:#deb2ff}.upgrade b{display:block;font-size:12px;margin-bottom:4px}.upgrade small{color:#d3c3e1;font-size:10px}.hint{text-align:center;color:#9d91ae;font-size:11px;margin:10px 0 0}.mobile{display:none;justify-content:space-between;align-items:center;gap:12px;margin-top:10px}.dpad{display:grid;grid-template-rows:42px 42px;gap:5px;justify-items:center}.dpad>button,.dpad>div button{width:44px;height:40px;border:1px solid #6f5594;border-radius:10px;background:#1a1530;color:#f4e5ff;font-size:16px;font-weight:950;touch-action:none;user-select:none}.dpad>div{display:flex;gap:5px}.mobile-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px;max-width:60%}.mobile button{background:#271c39;border:1px solid #72508d;border-radius:10px;color:white;padding:10px 16px;font-weight:900;touch-action:none;display:flex;align-items:center;justify-content:center;gap:7px}.mobile button svg{width:17px;height:17px;fill:none;stroke:#f0d7ff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #b46cff88)}.mobile button:nth-child(2){background:linear-gradient(135deg,#67389b,#3a245b);border-color:#c58dff;box-shadow:0 0 15px #ae70ff33}@media(max-width:700px){body{padding:7px}.panel{padding:8px}.stat{padding:5px 7px;min-width:55px}.stat b{font-size:14px}.mobile{display:flex}.mobile-actions button{min-width:72px;min-height:42px}.dpad>button,.dpad>div button{min-width:44px;min-height:40px}.upgradeGrid{grid-template-columns:1fr}.dialog{padding:13px}}
+
+.stat small{display:flex;align-items:center;gap:5px;font-weight:850}
+.stat small svg{width:12px;height:12px;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;color:#d4a9ff;filter:drop-shadow(0 0 4px #a66cff88)}
+.stage canvas{image-rendering:auto}
+
+
+.sound-toggle{display:inline-flex;align-items:center;gap:6px;border:1px solid #6b4b8a;background:linear-gradient(145deg,#241632,#12101f);color:#e8d5ff;border-radius:10px;padding:7px 10px;font-size:10px;font-weight:900;letter-spacing:.04em}
+.sound-toggle svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sound-toggle.off{opacity:.55;color:#aaa}
+
+
+.fullscreen-btn{display:inline-flex;align-items:center;gap:5px;border:1px solid #6b5887;background:linear-gradient(145deg,#241632,#12101f);color:#e8d5ff;border-radius:10px;padding:7px 9px;font-size:10px;font-weight:950;letter-spacing:.04em}.fullscreen-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}html:fullscreen body{padding:7px!important;display:block!important;background:#080914!important}html:fullscreen .wrap{width:100%;max-width:none}html:fullscreen .panel{min-height:calc(100vh - 14px)}html:fullscreen .stage{min-height:calc(100vh - 190px)}html:fullscreen .stage canvas{min-height:calc(100vh - 190px);object-fit:contain}
+
+/* v8.1 mobile fullscreen: keep the canvas at its real aspect ratio. */
+html:fullscreen{background:#070b15!important}
+html:fullscreen body{
+  box-sizing:border-box!important;margin:0!important;padding:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))!important;
+  width:100%!important;min-height:100dvh!important;height:auto!important;overflow:auto!important;display:block!important
+}
+html:fullscreen .wrap{width:100%!important;max-width:1200px!important;min-height:0!important;height:auto!important;margin:0 auto!important;padding:0!important}
+html:fullscreen .panel{width:100%!important;min-height:0!important;height:auto!important;max-height:none!important}
+html:fullscreen .layout{min-height:0!important;height:auto!important}
+html:fullscreen .stage{
+  width:100%!important;min-height:0!important;height:auto!important;max-height:none!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important
+}
+html:fullscreen .stage canvas,html:fullscreen canvas{
+  display:block!important;width:auto!important;height:auto!important;min-height:0!important;
+  max-width:100%!important;max-height:calc(100dvh - 190px)!important;
+  object-fit:contain!important;object-position:center!important;margin:0 auto!important;flex:none!important
+}
+html:fullscreen .side>p{display:none!important}
+html:fullscreen .legend{display:none!important}
+@media(max-width:700px){
+  html:fullscreen body{padding:6px!important}
+  html:fullscreen .panel{padding:7px!important}
+  html:fullscreen .head{gap:6px!important;flex-wrap:wrap!important}
+  html:fullscreen .hud{gap:5px!important}
+  html:fullscreen .stat{min-width:0!important;padding:5px 7px!important}
+  html:fullscreen .stat b{font-size:13px!important}
+  html:fullscreen .stage{border-radius:10px!important}
+  html:fullscreen .actions .btn,html:fullscreen .btnrow .btn{min-height:40px!important}
+}
+
+</style></head><body><main class="wrap"><div class="top"><div class="brand">PLAYVERSE <em>/ ORIGINALS · V7</em></div><a class="back" href="../../index.html" target="_top">← Library</a></div><section class="panel"><div class="head"><div><div class="title">RUNE RAIDERS</div><div class="sub">The arena remembers every raider.</div></div><div class="hud"><div class="stat"><small><svg viewBox="0 0 24 24"><path d="M12 2 15 9l7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z"/></svg>Wave</small><b id="wave">1</b></div><div class="stat"><small><svg viewBox="0 0 24 24"><path d="M20.8 8.7c0 5-8.8 11-8.8 11s-8.8-6-8.8-11A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.5Z"/></svg>Health</small><b id="hp">100</b></div><div class="stat"><small><svg viewBox="0 0 24 24"><path d="m3 8 4 4 5-7 5 7 4-4-2 12H5Z"/></svg>Level</small><b id="level">1</b></div><div class="stat"><small><svg viewBox="0 0 24 24"><path d="M12 2 20 12 12 22 4 12Z"/><path d="m12 2 0 20M4 12h16"/></svg>Essence</small><b id="xp">0</b></div><div class="stat"><small><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 10h.01M16 10h.01M8 16q4-4 8 0"/></svg>Kills</small><b id="kills">0</b></div><div class="stat"><small><svg viewBox="0 0 24 24"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"/></svg>Nova</small><b id="nova">READY</b></div><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/></svg><span>SFX ON</span></button><button class="fullscreen-btn" id="fullscreenBtn" type="button" aria-label="Enter fullscreen"><svg viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg><span>FULL</span></button><button class="sound-toggle" id="desktopPause" type="button"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg><span>PAUSE</span></button></div></div><div class="stage"><canvas id="game" width="960" height="600"></canvas><div class="overlay" id="overlay"><div class="dialog" id="dialog"><h2>RUNE RAIDERS</h2><p>CAMPAIGN GOAL: defeat two Sanctum Guardians on waves 3 and 6. Your sigil auto-attacks the nearest enemy; collect essence, choose upgrades and use Dash and Nova to survive each arena.</p><button class="btn" id="start">ENTER THE ARENA</button></div></div></div><div class="mobile"><div class="dpad" aria-label="Movement controls"><button data-dir="w" aria-label="Move up">▲</button><div><button data-dir="a" aria-label="Move left">◀</button><button data-dir="s" aria-label="Move down">▼</button><button data-dir="d" aria-label="Move right">▶</button></div></div><div class="mobile-actions"><button id="dash"><svg viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-7z"/></svg>DASH</button><button id="novaBtn"><svg viewBox="0 0 24 24"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/></svg>NOVA</button><button id="pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>PAUSE</button></div><div class="hint">WASD / arrows to move · Space to dash · Auto-attack nearest enemy · Drag or tap to move on touch screens</div></section></main>
+<script>
+const c=document.getElementById('game'),g=c.getContext('2d'),W=c.width,H=c.height,$=id=>document.getElementById(id);let art=new Image();art.src='../../assets/backgrounds/rune-sanctum.webp';let mageArt=new Image();mageArt.src='../../assets/sprites/rune-mage.png';const rand=(a,b)=>a+Math.random()*(b-a),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+let bestWave=0;try{bestWave=Number(localStorage.getItem('pv_rune_best_v6')||0)}catch(e){};let state='ready',bossesDefeated=0,p,enemies=[],shots=[],enemyShots=[],orbs=[],fx=[],keys={},pointer=null,last=0,elapsed=0,spawn=0,fire=0,kills=0,wave=1,level=1,xp=0,nextXp=7,dash=0,dashCd=0,novaCd=0,novaFx=0,bossWave=-1,shake=0,raf=0,up={damage:1,rate:1,speed:210,maxHp:120,magnet:105,regen:0,pierce:0,orbital:0};
+
+let soundEnabled=true,audioCtx=null;
+function sfx(kind){
+ if(!soundEnabled)return;
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  audioCtx=audioCtx||new AC();if(audioCtx.state==='suspended')audioCtx.resume();
+  const presets={pickup:[720,.09,'sine',.045],hit:[145,.16,'sawtooth',.04],boost:[390,.22,'triangle',.04],magic:[640,.18,'sine',.045],level:[830,.25,'triangle',.05],match:[560,.11,'sine',.035],cascade:[880,.16,'triangle',.04],jump:[420,.08,'sine',.025]};
+  const [freq,duration,type,volume]=presets[kind]||presets.pickup;
+  const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+  osc.type=type;osc.frequency.setValueAtTime(freq,audioCtx.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(Math.max(60,freq*(kind==='hit'?.58:1.42)),audioCtx.currentTime+duration);
+  gain.gain.setValueAtTime(volume,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);
+  osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+duration);
+ }catch(e){}
+}
+function setSound(){soundEnabled=!soundEnabled;const b=document.getElementById('soundToggle');if(!b)return;b.classList.toggle('off',!soundEnabled);b.setAttribute('aria-pressed',String(soundEnabled));b.querySelector('span').textContent=soundEnabled?'SFX ON':'SFX OFF';if(soundEnabled)sfx('pickup')}
+
+document.getElementById('soundToggle').onclick=setSound;document.getElementById('fullscreenBtn').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{});else document.exitFullscreen?.()};document.addEventListener('fullscreenchange',()=>{let b=document.getElementById('fullscreenBtn');if(b){b.querySelector('span').textContent=document.fullscreenElement?'EXIT FULL':'FULL';b.setAttribute('aria-label',document.fullscreenElement?'Exit fullscreen':'Enter fullscreen')}});
+function reset(){p={x:W/2,y:H/2,r:17,hp:120,inv:0,angle:0};bossesDefeated=0;enemies=[];shots=[];enemyShots=[];orbs=[];fx=[];keys={};pointer=null;elapsed=0;spawn=.5;fire=0;kills=0;wave=1;level=1;xp=0;nextXp=7;dash=0;dashCd=0;novaCd=0;novaFx=0;bossWave=-1;shake=0;up={damage:1,rate:1,speed:210,maxHp:120,magnet:105,regen:0,pierce:0,orbital:0};hud()}
+function hud(){$('wave').textContent=wave+' · '+bossesDefeated+'/2';$('hp').textContent=Math.ceil(p.hp);$('level').textContent=level;$('xp').textContent=xp+'/'+nextXp;$('kills').textContent=kills;$('nova').textContent=novaCd>0?Math.ceil(novaCd)+'s':'READY'}
+function start(){reset();sfx('boost');state='playing';$('overlay').classList.add('hidden');last=0;raf=requestAnimationFrame(loop)}$('start').onclick=start;
+window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright',' ','shift','q','p'].includes(k)){keys[k]=true;e.preventDefault();if((k===' '||k==='shift')&&!e.repeat)dashNow();if(k==='q'&&!e.repeat)novaNow();if(k==='p'&&!e.repeat)pauseGame()}});window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+document.querySelectorAll('[data-dir]').forEach(btn=>{const key=btn.dataset.dir;const clear=()=>{keys[key]=false};btn.addEventListener('pointerdown',e=>{e.preventDefault();keys[key]=true;btn.setPointerCapture?.(e.pointerId)});btn.addEventListener('pointerup',clear);btn.addEventListener('pointercancel',clear);btn.addEventListener('lostpointercapture',clear)});
+c.onpointerdown=e=>{const r=c.getBoundingClientRect();pointer={x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H};c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(pointer){const r=c.getBoundingClientRect();pointer.x=(e.clientX-r.left)/r.width*W;pointer.y=(e.clientY-r.top)/r.height*H}};c.onpointerup=()=>pointer=null;c.onpointercancel=()=>pointer=null;
+function dashNow(){if(state==='playing'&&dashCd<=0){sfx('boost');dash=.22;dashCd=2.8;p.inv=Math.max(p.inv,.35);burst(p.x,p.y,'#d7a2ff',18)}}function novaNow(){if(state!=='playing'||novaCd>0)return;sfx('magic');novaCd=8;novaFx=.75;enemyShots=[];let hits=0;for(const e of enemies){let d=Math.hypot(e.x-p.x,e.y-p.y);if(d<190){e.hp-=e.boss?12:24;hits++;burst(e.x,e.y,'#e6b5ff',12)}}burst(p.x,p.y,'#d7a2ff',58);$('nova').textContent='8s';if(hits===0)toastNova('NOVA RELEASED');}$('dash').onclick=dashNow;$('novaBtn').onclick=novaNow;function pauseGame(){if(state==='playing'){state='paused';$('dialog').innerHTML='<h2>PAUSED</h2><p>The temple waits. Continue your run when ready.</p><button class="btn" id="resume">RESUME</button>';$('resume').onclick=()=>{state='playing';$('overlay').classList.add('hidden');last=0;raf=requestAnimationFrame(loop)};$('overlay').classList.remove('hidden')}}$('pause').onclick=pauseGame;$('desktopPause').onclick=pauseGame;
+const pool=[['Arcane Focus','Damage +35%',()=>up.damage*=1.35],['Quickened Sigil','Fire 25% faster',()=>up.rate*=1.25],['Vitality Rune','Heal 35 and add 15 max HP',()=>{up.maxHp+=15;p.hp=Math.min(up.maxHp,p.hp+35)}],['Windstep','Move 15% faster',()=>up.speed*=1.15],['Essence Magnet','Collect essence from farther away',()=>up.magnet+=70],['Piercing Shot','Projectiles pierce one more enemy',()=>up.pierce=Math.min(4,up.pierce+1)],['Regeneration','Recover 1.4 HP every second',()=>up.regen+=1.4],['Orbiting Shard','Add a protective orbiting shard',()=>up.orbital=Math.min(4,up.orbital+1)]];
+function levelUp(){state='level';let picks=[...pool].sort(()=>Math.random()-.5).slice(0,3);$('dialog').innerHTML=`<h2>LEVEL ${level} — CHOOSE A RUNE</h2><p>Your power grows. Choose one enhancement before the next wave.</p><div class="upgradeGrid">${picks.map((u,i)=>`<button class="upgrade" data-i="${i}"><b>${u[0]}</b><small>${u[1]}</small></button>`).join('')}</div>`;$('dialog').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{picks[i][2]();state='playing';$('overlay').classList.add('hidden');hud();last=0;raf=requestAnimationFrame(loop)});$('overlay').classList.remove('hidden')}
+function spawnEnemy(){let edge=Math.floor(Math.random()*4),x=edge===0?0:edge===1?W:rand(0,W),y=edge===2?0:edge===3?H:rand(0,H),boss=wave%3===0&&bossWave!==wave&&!enemies.some(e=>e.boss);if(boss)bossWave=wave;let type=boss?'guardian':elapsed>18&&Math.random()<.19?'wisp':elapsed>30&&Math.random()<.14?'brute':Math.random()<.28?'runner':'shade';let cfg=type==='guardian'?{r:37,hp:28+wave*3,spd:46,damage:16,color:'#f08bef',xp:10}:type==='brute'?{r:25,hp:6+wave,spd:50,damage:12,color:'#ff806e',xp:3}:type==='runner'?{r:11,hp:1+Math.floor(wave/4),spd:115+wave,damage:7,color:'#ffc06f',xp:1}:type==='wisp'?{r:15,hp:3+Math.floor(wave/3),spd:52,damage:10,color:'#69e6e1',xp:3}:{r:16,hp:2+Math.floor(wave/4),spd:72+wave*2,damage:9,color:'#b77cff',xp:1};enemies.push({x,y,...cfg,maxHp:cfg.hp,boss:type==='guardian',type,hit:0,phase:rand(0,6),fireTimer:rand(1.2,2.4)})}
+function target(){let e=null,b=1e9;for(const q of enemies){let d=dist(p,q);if(d<b){e=q;b=d}}return e}
+function toastNova(label){const old=$('nova').textContent;$('nova').textContent=label;setTimeout(()=>{if($('nova'))$('nova').textContent=old},700)}function burst(x,y,color,n=9){for(let i=0;i<n;i++)fx.push({x,y,vx:rand(-150,150),vy:rand(-150,150),life:rand(.2,.7),max:.7,color,r:rand(2,5)})}
+function loop(t){if(state!=='playing')return;let dt=Math.min(.035,(t-last)/1000||0);last=t;elapsed+=dt;wave=1+Math.floor(elapsed/22);novaCd=Math.max(0,novaCd-dt);novaFx=Math.max(0,novaFx-dt);let dx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),dy=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);if(pointer){let ax=pointer.x-p.x,ay=pointer.y-p.y,d=Math.hypot(ax,ay);if(d>18){dx=ax/d;dy=ay/d}else{dx=dy=0}}let n=Math.hypot(dx,dy)||1;p.x=Math.max(27,Math.min(W-27,p.x+dx/n*up.speed*(dash>0?3.5:1)*dt));p.y=Math.max(27,Math.min(H-27,p.y+dy/n*up.speed*(dash>0?3.5:1)*dt));p.inv=Math.max(0,p.inv-dt);dash=Math.max(0,dash-dt);dashCd=Math.max(0,dashCd-dt);p.hp=Math.min(up.maxHp,p.hp+up.regen*dt);spawn-=dt;if(spawn<=0){spawn=Math.max(.34,rand(.7,1.05)-elapsed*.0015);spawnEnemy()}
+for(const e of enemies){let a=p.x-e.x,b=p.y-e.y,d=Math.hypot(a,b)||1;e.phase+=dt;
+if(e.type==='wisp'&&!e.boss){let intent=d>270?1:d<190?-.65:0;e.x+=a/d*e.spd*dt*intent;e.y+=b/d*e.spd*dt*intent;e.fireTimer-=dt;if(e.fireTimer<=0&&d<430){let v=205,ux=a/d,uy=b/d;enemyShots.push({x:e.x,y:e.y,vx:ux*v,vy:uy*v,life:2.8,damage:8});e.fireTimer=rand(1.55,2.25)}}
+else{e.x+=a/d*e.spd*dt;e.y+=b/d*e.spd*dt;if(e.boss){e.fireTimer-=dt;if(e.fireTimer<=0){for(let i=0;i<9;i++){let ang=i*Math.PI*2/9+e.phase*.22;enemyShots.push({x:e.x,y:e.y,vx:Math.cos(ang)*155,vy:Math.sin(ang)*155,life:3,damage:13})}e.fireTimer=2.7}}}
+if(d<e.r+p.r&&p.inv<=0){p.hp-=e.damage;sfx('hit');p.inv=.8;shake=.2;burst(p.x,p.y,'#ff668d',14);if(p.hp<=0){gameOver();return}}}
+for(const b of enemyShots){b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;if(Math.hypot(b.x-p.x,b.y-p.y)<p.r+7&&p.inv<=0){b.life=0;p.hp-=b.damage;p.inv=.8;shake=.18;burst(p.x,p.y,'#ff8bca',10);if(p.hp<=0){gameOver();return}}}
+enemyShots=enemyShots.filter(b=>b.life>0&&b.x>-30&&b.x<W+30&&b.y>-30&&b.y<H+30);
+fire-=dt;if(fire<=0&&enemies.length){let tar=target(),a=tar.x-p.x,b=tar.y-p.y,d=Math.hypot(a,b)||1;shots.push({x:p.x,y:p.y,vx:a/d*470,vy:b/d*470,life:1.5,damage:up.damage,pierce:up.pierce,hit:[]});fire=.55/up.rate}
+for(const s of shots){s.x+=s.vx*dt;s.y+=s.vy*dt;s.life-=dt;for(const e of enemies){if(s.hit.includes(e))continue;if(Math.hypot(s.x-e.x,s.y-e.y)<e.r+7){e.hp-=s.damage;s.hit.push(e);burst(s.x,s.y,'#ebcaff',4);if(s.pierce>0)s.pierce--;else{s.life=0;break}}}}shots=shots.filter(s=>s.life>0&&s.x>-20&&s.x<W+20&&s.y>-20&&s.y<H+20);
+if(up.orbital){for(let i=0;i<up.orbital;i++){let a=elapsed*2+i*Math.PI*2/up.orbital,ox=p.x+Math.cos(a)*48,oy=p.y+Math.sin(a)*48;for(const e of enemies)if(Math.hypot(ox-e.x,oy-e.y)<e.r+10&&Math.random()<dt*2)e.hp-=1.5}}
+for(const e of enemies.filter(e=>e.hp<=0)){sfx(e.boss?'level':'pickup');if(e.boss)bossesDefeated++;kills++;orbs.push({x:e.x,y:e.y,r:e.boss?11:7,xp:e.xp,life:18});burst(e.x,e.y,e.color,e.boss?40:12)}enemies=enemies.filter(e=>e.hp>0);if(bossesDefeated>=2){campaignWin();return}
+for(const o of orbs){let d=Math.hypot(p.x-o.x,p.y-o.y);if(d<up.magnet){o.x+=(p.x-o.x)/Math.max(d,1)*200*dt;o.y+=(p.y-o.y)/Math.max(d,1)*200*dt}o.life-=dt;if(d<23){xp+=o.xp;o.life=0;burst(o.x,o.y,'#8af4d1',6)}}orbs=orbs.filter(o=>o.life>0);for(const f of fx){f.x+=f.vx*dt;f.y+=f.vy*dt;f.life-=dt}fx=fx.filter(f=>f.life>0);if(xp>=nextXp){xp-=nextXp;sfx('level');level++;nextXp=Math.floor(nextXp*1.35+3);levelUp();hud();return}hud();draw(t);raf=requestAnimationFrame(loop)}
+function campaignWin(){state='won';bestWave=Math.max(bestWave,wave);try{localStorage.setItem('pv_rune_best_v6',String(bestWave))}catch(e){};$('dialog').innerHTML=`<h2>SANCTUM PURIFIED</h2><p>Both Sanctum Guardians defeated. You reached wave ${wave}, level ${level}, and defeated ${kills} enemies. Final health: ${Math.ceil(p.hp)}.</p><button class="btn" id="again">PLAY CAMPAIGN AGAIN</button>`;$('again').onclick=start;$('overlay').classList.remove('hidden');sfx('level')}
+function gameOver(){state='over';bestWave=Math.max(bestWave,wave);try{localStorage.setItem('pv_rune_best_v6',String(bestWave))}catch(e){};$('dialog').innerHTML=`<h2>THE SIGIL FADES</h2><p>Wave ${wave} · Level ${level} · ${kills} enemies defeated · ${Math.floor(elapsed)} seconds survived.<br>Personal best: wave ${bestWave}.</p><button class="btn" id="again">RETURN TO THE ARENA</button>`;$('again').onclick=start;$('overlay').classList.remove('hidden')}
+function drawMage(){
+ const blink=p.inv>0&&Math.floor(performance.now()/90)%2===0;
+ if(blink)return;
+ g.save();
+ const bob=Math.sin(elapsed*5)*3;
+ // soft magical ground shadow and rune halo
+ g.globalAlpha=.35;g.fillStyle='#03030a';g.beginPath();g.ellipse(p.x,p.y+40,30,9,0,0,7);g.fill();g.globalAlpha=1;
+ g.strokeStyle='#b88cff66';g.lineWidth=2;g.beginPath();g.ellipse(p.x,p.y+23,37,12,Math.sin(elapsed)*.12,0,7);g.stroke();
+ g.shadowBlur=28;g.shadowColor='#ad6cff';
+ if(mageArt.complete&&mageArt.naturalWidth){
+   const scale=1+Math.sin(elapsed*4)*.018;
+   g.translate(p.x,p.y+bob);g.scale(scale,scale);
+   g.globalAlpha=.25;g.drawImage(mageArt,-69,-79,138,153);g.globalAlpha=1;
+   g.drawImage(mageArt,-62,-72,124,145);
+ }else{
+   g.translate(p.x,p.y);g.fillStyle='#7546ad';g.beginPath();g.arc(0,0,20,0,7);g.fill();
+ }
+ g.shadowBlur=0;g.restore();
+}
+function drawEnemy(e){
+ g.save();g.translate(e.x,e.y);g.shadowBlur=e.boss?32:18;g.shadowColor=e.color;
+ if(e.type==='guardian'){
+   g.fillStyle='#6b397f';g.beginPath();g.moveTo(-34,-18);g.lineTo(-47,-43);g.lineTo(-14,-33);g.lineTo(0,-48);g.lineTo(14,-33);g.lineTo(47,-43);g.lineTo(34,-18);g.lineTo(39,20);g.lineTo(0,43);g.lineTo(-39,20);g.closePath();g.fill();
+   g.fillStyle='#f4a8ff';g.beginPath();g.arc(0,0,20,0,7);g.fill();g.fillStyle='#45204f';g.beginPath();g.arc(0,0,12,0,7);g.fill();g.fillStyle='#fff';g.fillRect(-10,-4,7,5);g.fillRect(3,-4,7,5);g.strokeStyle='#ffe0ff';g.lineWidth=3;g.beginPath();g.arc(0,0,34,0,7);g.stroke();
+ }else if(e.type==='brute'){
+   g.fillStyle='#a94d64';g.beginPath();g.moveTo(-e.r,-8);g.lineTo(-e.r*.7,-e.r);g.lineTo(-e.r*.2,-e.r*.75);g.lineTo(0,-e.r*1.15);g.lineTo(e.r*.2,-e.r*.75);g.lineTo(e.r*.7,-e.r);g.lineTo(e.r,-8);g.lineTo(e.r*.7,e.r);g.lineTo(-e.r*.7,e.r);g.closePath();g.fill();g.fillStyle='#ffcfbd';g.fillRect(-10,-3,7,5);g.fillRect(3,-3,7,5);g.fillStyle='#3d1839';g.fillRect(-9,8,18,4);
+ }else if(e.type==='wisp'){
+   g.fillStyle='#267b88';g.beginPath();g.ellipse(0,0,e.r*1.25,e.r*.9,Math.sin(e.phase)*.15,0,7);g.fill();g.strokeStyle='#a8ffff';g.lineWidth=2;g.beginPath();g.arc(0,0,e.r*1.45,0,7);g.stroke();g.fillStyle='#efffff';g.beginPath();g.arc(0,-2,5,0,7);g.fill();g.fillStyle='#124450';g.beginPath();g.arc(1,-2,2.5,0,7);g.fill();g.globalAlpha=.6;g.strokeStyle='#6ef6ed';g.beginPath();g.moveTo(-10,10);g.lineTo(-18,20);g.moveTo(10,10);g.lineTo(18,20);g.stroke();g.globalAlpha=1;
+ }else if(e.type==='runner'){
+   g.fillStyle='#ffbd68';g.beginPath();g.moveTo(0,-e.r*1.4);g.lineTo(e.r*1.4,0);g.lineTo(0,e.r*1.2);g.lineTo(-e.r*1.4,0);g.closePath();g.fill();g.strokeStyle='#fff0c8';g.lineWidth=2;g.beginPath();g.moveTo(-10,-3);g.lineTo(-19,-11);g.moveTo(10,-3);g.lineTo(19,-11);g.stroke();g.fillStyle='#4b2140';g.fillRect(-5,-2,4,5);g.fillRect(3,-2,4,5);
+ }else{
+   g.fillStyle='#8854bf';g.beginPath();g.moveTo(0,-e.r);g.quadraticCurveTo(e.r*1.3,-4,e.r*.9,e.r*.65);g.lineTo(e.r*.4,e.r*1.15);g.lineTo(0,e.r*.72);g.lineTo(-e.r*.4,e.r*1.15);g.lineTo(-e.r*.9,e.r*.65);g.quadraticCurveTo(-e.r*1.3,-4,0,-e.r);g.fill();g.fillStyle='#f9edff';g.fillRect(-7,-4,4,4);g.fillRect(3,-4,4,4);
+ }
+ g.shadowBlur=0;g.restore();
+ if(e.boss||e.maxHp>4){g.fillStyle='#29152f';g.fillRect(e.x-e.r,e.y-e.r-14,e.r*2,5);g.fillStyle='#ff8bd6';g.fillRect(e.x-e.r,e.y-e.r-14,e.r*2*Math.max(0,e.hp/e.maxHp),5)}
+}
+function draw(t=0){g.clearRect(0,0,W,H);g.fillStyle='#0b0a17';g.fillRect(0,0,W,H);if(art.complete&&art.naturalWidth){g.globalAlpha=.38;g.drawImage(art,0,0,W,H);g.globalAlpha=1}let shade=g.createLinearGradient(0,0,0,H);shade.addColorStop(0,'#09071155');shade.addColorStop(1,'#080914aa');g.fillStyle=shade;g.fillRect(0,0,W,H);for(let y=0;y<H;y+=48)for(let x=0;x<W;x+=48){g.strokeStyle='#b98cff12';g.strokeRect(x,y,48,48)}for(let i=0;i<13;i++){let a=i*Math.PI*2/13+t*.0002;g.strokeStyle='#714d8966';g.lineWidth=2;g.beginPath();g.arc(W/2,H/2,120+(i%3)*28,a,a+1.1);g.stroke()}g.strokeStyle='#a16bdc55';g.lineWidth=3;g.beginPath();g.arc(W/2,H/2,220,0,7);g.stroke();
+for(const o of orbs){g.shadowBlur=20;g.shadowColor='#74efce';g.fillStyle='#7af0cd';g.beginPath();g.arc(o.x,o.y,o.r,0,7);g.fill();g.shadowBlur=0}for(const s of shots){g.shadowBlur=18;g.shadowColor='#e1a4ff';g.fillStyle='#f5cfff';g.beginPath();g.arc(s.x,s.y,6,0,7);g.fill();g.shadowBlur=0}for(const b of enemyShots){g.shadowBlur=18;g.shadowColor='#ff6fc7';g.fillStyle='#ff9add';g.beginPath();g.arc(b.x,b.y,7,0,7);g.fill();g.strokeStyle='#fff0ff';g.lineWidth=2;g.stroke();g.shadowBlur=0}if(novaFx>0){g.save();g.globalAlpha=novaFx/.75*.55;g.strokeStyle='#f0c4ff';g.lineWidth=15;g.shadowBlur=30;g.shadowColor='#d47aff';g.beginPath();g.arc(p.x,p.y,190*(1-novaFx/.75)+25,0,7);g.stroke();g.restore()}
+for(const e of enemies)drawEnemy(e);
+if(up.orbital)for(let i=0;i<up.orbital;i++){let a=elapsed*2+i*Math.PI*2/up.orbital;g.fillStyle='#edc4ff';g.shadowBlur=12;g.shadowColor='#c080ff';g.beginPath();g.arc(p.x+Math.cos(a)*48,p.y+Math.sin(a)*48,7,0,7);g.fill();g.shadowBlur=0}drawMage();for(const f of fx){g.globalAlpha=Math.max(0,f.life/f.max);g.fillStyle=f.color;g.beginPath();g.arc(f.x,f.y,f.r,0,7);g.fill()}g.globalAlpha=1;g.fillStyle='#f0dcff';g.font='bold 13px system-ui';g.fillText(`WAVE ${wave}  /  THE BROKEN SANCTUM`,20,25);
+const guardian=enemies.find(e=>e.boss);if(guardian){const bw=300,bx=(W-bw)/2,by=22;g.fillStyle='#180c24';g.fillRect(bx,by,bw,13);g.fillStyle='#f078d8';g.fillRect(bx,by,bw*Math.max(0,guardian.hp/guardian.maxHp),13);g.strokeStyle='#f4c8ff';g.lineWidth=1.5;g.strokeRect(bx,by,bw,13);g.fillStyle='#ffe2ff';g.font='bold 11px system-ui';g.textAlign='center';g.fillText('SANCTUM GUARDIAN',W/2,by-5);g.textAlign='left'}}
+reset();draw();</script>
+<script>
+/* Fit the actual game canvas into the fullscreen viewport without stretching it. */
+(function(){
+  const gameCanvas=document.querySelector('canvas');
+  function fitPlayverseFullscreen(){
+    if(!gameCanvas)return;
+    const isPageFullscreen=!!document.fullscreenElement;
+    if(!isPageFullscreen){gameCanvas.style.width='';gameCanvas.style.height='';return;}
+    const ratio=(gameCanvas.width||960)/(gameCanvas.height||600);
+    const safeWidth=Math.max(180,window.innerWidth-16);
+    const safeHeight=Math.max(180,window.innerHeight-Math.min(260,window.innerHeight*.33));
+    const fittedWidth=Math.min(safeWidth,safeHeight*ratio);
+    gameCanvas.style.width=Math.round(fittedWidth)+'px';
+    gameCanvas.style.height=Math.round(fittedWidth/ratio)+'px';
+    document.documentElement.scrollTop=0;
+    if(document.body)document.body.scrollTop=0;
+  }
+  document.addEventListener('fullscreenchange',()=>requestAnimationFrame(fitPlayverseFullscreen));
+  window.addEventListener('resize',fitPlayverseFullscreen,{passive:true});
+})();
+</script>
+
+</body></html>
