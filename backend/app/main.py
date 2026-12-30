@@ -63,8 +63,8 @@ GAMES = [
          launch_path="/games3d/starhold-defense/index.html", classic_path="/games/starhold-defense/index.html"),
 ]
 
-app = FastAPI(title="Playverse API", version="12.0.0",
-              description="Catalog API foundation for seven Playverse Originals with real-time WebGL 3D launch paths with classic 2D compatibility.")
+app = FastAPI(title="Playverse API", version="12.2.0",
+              description="Catalog API foundation for seven Playverse Originals; Classic 2D is the safe default and WebGL 3D is opt-in.")
 origins = os.getenv("PLAYVERSE_ALLOWED_ORIGINS", "http://localhost:8000").split(",")
 app.add_middleware(CORSMiddleware, allow_origins=origins, allow_credentials=True,
                    allow_methods=["GET", "POST"], allow_headers=["Authorization", "Content-Type"])
@@ -92,7 +92,7 @@ def get_game(slug: str):
     return game
 
 @app.post("/v1/games/{slug}/launch")
-def launch_game(slug: str, mode: str = Query(default="3d", pattern="^(3d|classic)$")):
+def launch_game(slug: str, mode: str = Query(default="classic", pattern="^(3d|classic)$")):
     game = next((g for g in GAMES if g.slug == slug), None)
     if not game or game.status != Status.published or not game.rights_verified:
         raise HTTPException(status_code=404, detail="Game is not approved for launch")
