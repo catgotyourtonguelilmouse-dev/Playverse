@@ -46,6 +46,7 @@
 
   function ground(r,w,d,color='#18213a'){r.cube(0,-.45,0,w,.9,d,color);r.cube(0,.015,0,w,.03,d,'#7185a6', [0,0,0],.02)}
   function humanoid(r,x,y,z,t,color='#b58cff',kind='hero',scale=1){
+    r.shadow?.(x,z,.48*scale,.34*scale,.42);
     const bob=Math.sin(t*7+(x+z))*0.055, run=Math.sin(t*13)*.38;
     r.sphere(x,y+.06,z,.42*scale,'#080b18',0);
     r.cube(x,y+.92*scale+bob,z,.48*scale,.72*scale,.32*scale,color,[run*.12,0,0],.06);
@@ -58,8 +59,8 @@
     if(kind==='mage'){r.cone(x,y+1.82*scale+bob,z,.23*scale,.45*scale,'#27204b',[0,0,0],.1);r.beam([x+.58*scale,y+.55*scale,z],[x+.58*scale,y+1.72*scale,z],.035*scale,'#d7c7ff',.4);r.sphere(x+.58*scale,y+1.82*scale,z,.16*scale,'#b68bff',.8)}
     if(kind==='enemy'){r.cone(x-.18*scale,y+1.72*scale+bob,z,.13*scale,.34*scale,'#5e3a79');r.cone(x+.18*scale,y+1.72*scale+bob,z,.13*scale,.34*scale,'#5e3a79')}
   }
-  function carModel(r,x,z,t,boost=false){const tilt=Math.sin(t*8)*.035;r.sphere(x,.08,z,.9,'#06101b');r.cube(x,.48,z,1.55,.42,2.7,'#5524a9',[0,0,tilt],.22);r.cube(x,.85,z-.18,1.12,.52,1.2,'#151c38',[0,0,tilt],.05);r.cube(x,.89,z-.2,.98,.34,1.08,'#55d8ff',[0,0,tilt],.12);for(const side of [-1,1])for(const front of [-1,1]){r.cylinder(x+side*.78,.26,z+front*.82,.28,.18,'#090d18',[0,0,Math.PI/2]);r.cylinder(x+side*.79,.26,z+front*.82,.13,.19,'#9b8cff',[0,0,Math.PI/2],.15)}r.cube(x,.45,z+1.38,.9,.13,.12,'#ff62b8',[0,0,0],.75);if(boost){r.cone(x,.34,z+2.0,.22,.85,'#ff9b56',[Math.PI/2,0,0],.9);r.cone(x-.38,.34,z+1.9,.13,.55,'#54eaff',[Math.PI/2,0,0],.8);r.cone(x+.38,.34,z+1.9,.13,.55,'#54eaff',[Math.PI/2,0,0],.8)}}
-  function monster(r,x,z,t,type='wisp',hp=1){const s=type==='boss'?1.5:type==='brute'?1.16:.75;const col=type==='boss'?'#793ca5':type==='brute'?'#ad523e':'#8c58ca';r.sphere(x,.55*s,z,.55*s,col,.12);r.sphere(x,.92*s,z,.38*s,type==='boss'?'#d38aff':'#b77cff',.22);r.cone(x-.25*s,1.35*s,z,.16*s,.42*s,'#301d4b');r.cone(x+.25*s,1.35*s,z,.16*s,.42*s,'#301d4b');r.sphere(x-.14*s,1*s,z+.31*s,.06*s,'#ffe8a4',.5);r.sphere(x+.14*s,1*s,z+.31*s,.06*s,'#ffe8a4',.5);}
+  function carModel(r,x,z,t,boost=false){r.shadow?.(x,z,.95,1.25,.48);const tilt=Math.sin(t*8)*.035;r.sphere(x,.08,z,.9,'#06101b');r.cube(x,.48,z,1.55,.42,2.7,'#5524a9',[0,0,tilt],.22);r.cube(x,.85,z-.18,1.12,.52,1.2,'#151c38',[0,0,tilt],.05);r.cube(x,.89,z-.2,.98,.34,1.08,'#55d8ff',[0,0,tilt],.12);for(const side of [-1,1])for(const front of [-1,1]){r.cylinder(x+side*.78,.26,z+front*.82,.28,.18,'#090d18',[0,0,Math.PI/2]);r.cylinder(x+side*.79,.26,z+front*.82,.13,.19,'#9b8cff',[0,0,Math.PI/2],.15)}r.cube(x,.45,z+1.38,.9,.13,.12,'#ff62b8',[0,0,0],.75);if(boost){r.cone(x,.34,z+2.0,.22,.85,'#ff9b56',[Math.PI/2,0,0],.9);r.cone(x-.38,.34,z+1.9,.13,.55,'#54eaff',[Math.PI/2,0,0],.8);r.cone(x+.38,.34,z+1.9,.13,.55,'#54eaff',[Math.PI/2,0,0],.8)}}
+  function monster(r,x,z,t,type='wisp',hp=1){r.shadow?.(x,z,.58,.42,.4);const s=type==='boss'?1.5:type==='brute'?1.16:.75;const col=type==='boss'?'#793ca5':type==='brute'?'#ad523e':'#8c58ca';r.sphere(x,.55*s,z,.55*s,col,.12);r.sphere(x,.92*s,z,.38*s,type==='boss'?'#d38aff':'#b77cff',.22);r.cone(x-.25*s,1.35*s,z,.16*s,.42*s,'#301d4b');r.cone(x+.25*s,1.35*s,z,.16*s,.42*s,'#301d4b');r.sphere(x-.14*s,1*s,z+.31*s,.06*s,'#ffe8a4',.5);r.sphere(x+.14*s,1*s,z+.31*s,.06*s,'#ffe8a4',.5);}
 
   class Neon {
     constructor(app){this.app=app;this.title='NEON DRIFT 3D';this.instructions='Race through a three-lane neon city, dodge barriers and collect energy. Reach 1,200 points to clear the sector.';this.actions=[{id:'pulse',label:'PULSE'},{id:'nitro',label:'NITRO'},{id:'pause',label:'PAUSE'}];this.pad=[['left','◀'],['right','▶']];}
