@@ -57,8 +57,12 @@
 
   class ParticleSystem {
     constructor(options={}) {
-      this.baseMax=options.maxParticles||420;this.max=this.baseMax;this.particles=[];this.rings=[];let reduced=false;try{reduced=!!(global.matchMedia&&global.matchMedia('(prefers-reduced-motion: reduce)').matches)}catch(_){};let saved='high';try{saved=global.PlayverseAutomation?.quality||'high'}catch(_){};this.quality=options.quality||(reduced?'low':saved);
-      if(this.quality==='low')this.max=Math.min(this.baseMax,180);this.gravity=options.gravity==null?0:options.gravity;
+      this.baseMax=options.maxParticles||240;this.max=this.baseMax;this.particles=[];this.rings=[];
+      let reduced=false,smallDevice=false;
+      try{reduced=!!(global.matchMedia&&global.matchMedia('(prefers-reduced-motion: reduce)').matches);smallDevice=!!(global.matchMedia&&global.matchMedia('(max-width: 700px)').matches)||Number(global.navigator?.deviceMemory||8)<=4||Number(global.navigator?.hardwareConcurrency||8)<=4}catch(_){}
+      let saved='high';try{saved=global.PlayverseAutomation?.quality||'high'}catch(_){}
+      this.quality=options.quality||((reduced||smallDevice)?'low':saved);
+      if(this.quality==='low')this.max=Math.min(this.baseMax,110);this.gravity=options.gravity==null?0:options.gravity;
     }
     setQuality(level){this.quality=level==='low'?'low':'high';this.max=this.quality==='low'?Math.min(this.baseMax,180):this.baseMax;if(this.particles.length>this.max)this.particles.splice(0,this.particles.length-this.max)}
     burst(x,y,color='#d7a2ff',count=14,options={}) {
@@ -114,7 +118,7 @@
   }
 
   class AdaptiveQuality {
-    constructor(options={}){this.quality=options.initial||'high';try{if(global.PlayverseAutomation)this.quality=global.PlayverseAutomation.quality}catch(_){};this.onChange=options.onChange||(()=>{});this.sampleTime=0;this.samples=0;this.lowTime=0;this.highTime=0;this.lastFps=60}
+    constructor(options={}){let mobile=false;try{mobile=!!(global.matchMedia&&global.matchMedia('(max-width: 700px)').matches)||Number(global.navigator?.deviceMemory||8)<=4||Number(global.navigator?.hardwareConcurrency||8)<=4}catch(_){};this.quality=options.initial||(mobile?'low':'high');try{if(global.PlayverseAutomation&&!mobile)this.quality=global.PlayverseAutomation.quality}catch(_){};this.onChange=options.onChange||(()=>{});this.sampleTime=0;this.samples=0;this.lowTime=0;this.highTime=0;this.lastFps=60}
     update(dt){if(!dt||dt<=0)return;this.sampleTime+=dt;this.samples++;if(this.sampleTime>=1){this.lastFps=this.samples/this.sampleTime;const period=this.sampleTime;this.sampleTime=0;this.samples=0;if(this.lastFps<43){this.lowTime+=period;this.highTime=0}else if(this.lastFps>53){this.highTime+=period;this.lowTime=0}else{this.lowTime=Math.max(0,this.lowTime-period*.5);this.highTime=0}if(this.quality!=='low'&&this.lowTime>=2.2)this.set('low');else if(this.quality!=='high'&&this.highTime>=6)this.set('high')}}
     set(level){const next=level==='low'?'low':'high';if(next===this.quality)return;this.quality=next;this.lowTime=0;this.highTime=0;try{if(global.PlayverseAutomation)global.PlayverseAutomation.quality=next}catch(_){};this.onChange(next)}
   }
@@ -125,6 +129,12 @@
     kick(power=5,duration=.18){this.shakePower=Math.max(power,this.shakePower);this.shakeDuration=Math.max(duration,this.shakeDuration);this.shakeTime=this.shakeDuration}
     update(dt){if(this.target){const a=1-Math.exp(-this.smoothing*dt);this.x=lerp(this.x,this.target.x,a);this.y=lerp(this.y,this.target.y,a)}this.shakeTime=Math.max(0,this.shakeTime-dt)}
     apply(ctx,viewW,viewH){const decay=this.shakeDuration?this.shakeTime/this.shakeDuration:0;const j=this.shakePower*decay;ctx.translate(viewW/2+(Math.random()-.5)*j*2,viewH/2+(Math.random()-.5)*j*2);ctx.scale(this.zoom,this.zoom);ctx.translate(-this.x,-this.y)}
+  }
+
+  class FrameGate {
+    constructor(fps){let mobile=false;try{mobile=!!(global.matchMedia&&global.matchMedia('(max-width: 700px)').matches)||Number(global.navigator?.deviceMemory||8)<=4||Number(global.navigator?.hardwareConcurrency||8)<=4}catch(_){};this.fps=fps||(mobile?30:45);this.interval=1000/this.fps;this.last=0;this.started=false}
+    shouldRun(timestamp){if(!this.started){this.last=timestamp;this.started=true;return true}const elapsed=timestamp-this.last;if(elapsed+0.5<this.interval)return false;this.last=timestamp-(elapsed%this.interval);return true}
+    reset(){this.last=0;this.started=false}
   }
 
   class InputRouter {
@@ -147,5 +157,5 @@
     _tick(t){if(!this.running)return;const dt=this.last?clamp((t-this.last)/1000,0,.1):0;this.last=t;this.acc+=dt;let steps=0;while(this.acc>=this.fixedStep&&steps<this.maxSteps){this.update(this.fixedStep);this.acc-=this.fixedStep;steps++}if(steps===this.maxSteps)this.acc=0;this.render(this.acc/this.fixedStep);this.raf=requestAnimationFrame(this._tick)}
   }
 
-  global.PlayverseEngine={version:'10.0.0',clamp,lerp,ease,FrameClock,SpriteAnimator,ParticleSystem,ScreenFX,TweenGroup,Camera2D,AdaptiveQuality,InputRouter,GameLoop};
+  global.PlayverseEngine={version:'10.1.0',clamp,lerp,ease,FrameClock,FrameGate,SpriteAnimator,ParticleSystem,ScreenFX,TweenGroup,Camera2D,AdaptiveQuality,InputRouter,GameLoop};
 })(window);
