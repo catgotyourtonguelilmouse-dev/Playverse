@@ -1,4 +1,4 @@
-# Playverse API — v12.2 development foundation
+# Playverse API — v12.3 development foundation
 
 FastAPI catalog and launch-path API for the seven Playverse Originals. **Classic 2D is the default launch mode**; 3D is explicitly opt-in with `?mode=3d`.
 
