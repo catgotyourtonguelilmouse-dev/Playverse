@@ -1,4 +1,2 @@
-PLAYVERSE V12.2.0
-STABILITY REPAIR RELEASE
-Classic 2D Default · Optional 3D · Static Fallback Catalog · Portal Interaction Tests · Game-Ready Handshakes · Asset Audit
-7 Playable Originals
+Playverse v12.9.0 — 20 playable original games
+Realism Pass: improved procedural WebGL lighting, restrained specular response, subtle material breakup, depth haze and contact grounding for 3D characters, enemies and vehicles.
