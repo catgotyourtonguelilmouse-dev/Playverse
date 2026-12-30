@@ -48,7 +48,7 @@ const sandbox={document,window,navigator,location,console,Math,Date,JSON,Map,Set
 vm.createContext(sandbox);
 vm.runInContext(script,sandbox,{timeout:5000,filename:'index.html:inline'});
 const grid=document.getElementById('gamegrid');
-if(grid.children.filter(x=>x.dataset.gameId).length!==7)throw new Error('Homepage failed to render all seven game cards');
+if(grid.children.filter(x=>x.dataset.gameId).length!==20)throw new Error('Homepage failed to render all twenty game cards');
 if(document.getElementById('chips').children.filter(x=>x.dataset.cat).length!==12)throw new Error('Category controls did not render');
 
 // Search and category controls must filter without destroying the library state.
@@ -86,4 +86,7 @@ const close=document.querySelectorAll('[data-action]').find(x=>x.dataset.action=
 if(!close)throw new Error('Close control missing');
 for(const fn of clickHandlers)fn({target:close,preventDefault(){},stopPropagation(){}});
 if(document.getElementById('gameModal').classList.contains('open'))throw new Error('Close control did not close the player');
-console.log('PASS portal interactions: 7 game cards, 12 categories, search, filtering, Classic launch, explicit 3D toggle, 3D failure fallback, and close.');
+console.log('PASS portal interactions: 20 game cards, 12 categories, search, filtering, Classic launch, explicit 3D toggle, 3D failure fallback, and close.');
+
+for (const id of ['meteor-guard','circuit-bloom','pocket-bistro']) { const card=grid.children.find(x=>x.dataset.gameId===id); if(!card) throw new Error('New game missing: '+id); if(!fs.existsSync(path.join(root,'games',id,'index.html'))) throw new Error('New game page missing: '+id); }
+console.log('PASS three new originals are listed and have local launch pages');

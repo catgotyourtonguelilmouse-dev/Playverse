@@ -11,10 +11,11 @@ for(const slug of slugs){
   else if(!fs.existsSync(path.join(root,'assets','games',art+'.webp')))fail(`Missing cover art ${art}.webp`);
   if(!fs.existsSync(path.join(root,'assets','icons',slug+'.svg')))fail(`Missing game crest for ${slug}`);
   const classic=fs.readFileSync(path.join(root,'games',slug,'index.html'),'utf8');
-  if(!classic.includes('V12.2 STABLE'))fail(`${slug} still shows a stale in-game version badge`);
-  if(!classic.includes('v=12.2.0'))fail(`${slug} does not cache-bust the V12.2 classic dependencies`);
+  if(!classic.includes('V12.3 CLASSIC FIX'))fail(`${slug} does not show the V12.3 Classic repair badge`);
+  for(const name of ['automation','engine','depth-renderer','motion','depth-style'])if(!classic.includes(`data-pv-classic-bundle=\"${name}\"`))fail(`${slug} is missing the inline ${name} bundle`);
+  if(/<script[^>]+src=[\"']\S*playverse-(?:automation|engine|3d)\.js/i.test(classic))fail(`${slug} still requests shared Classic runtime files externally`);
   const three=fs.readFileSync(path.join(root,'games3d',slug,'index.html'),'utf8');
-  if(!three.includes('v=12.2.0'))fail(`${slug} does not cache-bust the V12.2 3D dependencies`);
+  if(!three.includes('v=12.2.0'))fail(`${slug} optional 3D dependencies changed unexpectedly`);
 }
 const cssFiles=[];
 function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,e.name);if(e.isDirectory())walk(p);else if(p.endsWith('.css'))cssFiles.push(p)}}
@@ -28,4 +29,4 @@ for(const file of cssFiles){
     if(!target.startsWith(root)||!fs.existsSync(target))fail(`Missing CSS asset ${path.relative(root,file)} -> ${ref}`);
   }
 }
-if(!process.exitCode)console.log(`PASS asset audit: 7 game covers, 7 SVG crests, 14 versioned game entries, and ${cssFiles.length} CSS files checked.`);
+if(!process.exitCode)console.log(`PASS asset audit: 7 game covers, 7 SVG crests, 7 self-contained Classic pages, 7 preserved 3D entries, and ${cssFiles.length} CSS files checked.`);

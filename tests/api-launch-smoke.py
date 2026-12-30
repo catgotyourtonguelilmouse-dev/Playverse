@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
 from app.main import GAMES, app, launch_game  # noqa: E402
 
-assert app.version == "12.2.0", app.version
+assert app.version == "12.3.0", app.version
 parameter = inspect.signature(launch_game).parameters["mode"]
 assert getattr(parameter.default, "default", None) == "classic", parameter.default
 assert len(GAMES) == 7, len(GAMES)

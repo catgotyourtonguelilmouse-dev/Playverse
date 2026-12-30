@@ -1,4 +1,4 @@
-/* V12.2 Classic-game runtime smoke test. Uses a lightweight DOM/canvas mock. */
+/* V12.3 self-contained Classic-game runtime smoke test. Uses a lightweight DOM/canvas mock. */
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
@@ -95,9 +95,7 @@ for(const slug of slugs){
   const rel=`games/${slug}/index.html`,html=fs.readFileSync(path.join(root,rel),'utf8');
   const env=makeEnvironment(html),ctx=vm.createContext(env.sandbox);
   try{
-    runFile(ctx,'assets/js/playverse-automation.js');
-    runFile(ctx,'assets/js/playverse-engine.js');
-    runFile(ctx,'assets/js/playverse-3d.js');
+    // V12.3 Classic pages embed their shared runtime; test exactly the page payload.
     for(const js of scriptBlocks(html))vm.runInContext(js,ctx,{timeout:5000,filename:rel+':inline'});
     const expectedControls={
       'neon-drift':['soundToggle','fullscreenBtn','start','left','pause','pulse','nitro','right'],
