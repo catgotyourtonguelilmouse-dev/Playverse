@@ -16,3 +16,10 @@ canvas { animation: pvCanvasEnter .55s ease-out both; }
 .tile.special { animation: pvSpecialCrystal .85s ease-in-out infinite alternate; }
 .pv-reduced-motion *, .pv-reduced-motion *::before, .pv-reduced-motion *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; } }
+
+/* Recovery build: avoid expensive compositing and staggered entry animations on phones. */
+@media(max-width:700px){
+  canvas{animation:none!important;filter:none!important}
+  .tile{animation:none!important;animation-delay:0ms!important}
+  .pv-ambient{animation:none!important}
+}
