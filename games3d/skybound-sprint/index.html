@@ -10,4 +10,20 @@
 <section class="intro"><div class="tag">RUNNER · PLATFORMER · REAL-TIME 3D</div><h1>SKYBOUND SPRINT 3D</h1><p>Run across floating islands. Jump spikes, slide under gates and collect sky gems.</p></section><section class="stats" id="stats" aria-live="polite"></section>
 <section class="stage"><canvas id="world" aria-label="Interactive 3D game world"></canvas><div class="overlay" id="overlay"><div class="dialog"><div class="tag">PLAYVERSE 3D ORIGINAL</div><h2 id="overlayTitle">SKYBOUND SPRINT 3D</h2><p id="overlayText">Run across floating islands. Jump spikes, slide under gates and collect sky gems.</p><button class="primary" id="startGame" type="button">START GAME</button></div></div></section>
 <div class="note" id="note" aria-live="polite">Loading 3D world…</div><section class="bottom"><div class="controls" id="controls"></div><div class="pad" id="pad" aria-label="Touch movement controls"></div></section><div class="help">3D WebGL mode · Keyboard, mouse and touch supported · P pauses · Fullscreen available</div></main>
-<script src="../../assets/js/playverse-webgl.js"></script><script src="../../assets/js/playverse-3d-games.js"></script><script>window.Playverse3DGames.start('skybound-sprint');</script></body></html>
+<script src="../../assets/js/playverse-webgl.js?v=12.2.0"></script><script src="../../assets/js/playverse-3d-games.js?v=12.2.0"></script><script>
+(function(){
+ const id='skybound-sprint';
+ try{
+  if(!window.PlayverseWebGL||!window.Playverse3DGames||typeof window.Playverse3DGames.start!=='function')throw new Error('A required 3D engine file did not load.');
+  window.Playverse3DGames.start(id);
+ }catch(error){
+  const title=document.getElementById('overlayTitle'),msg=document.getElementById('overlayText'),btn=document.getElementById('startGame'),overlay=document.getElementById('overlay'),note=document.getElementById('note');
+  if(title)title.textContent='3D ENGINE NOT READY';
+  if(msg)msg.textContent='The 3D engine could not load. Return to Classic 2D to keep playing.';
+  if(note)note.textContent=String(error);
+  if(btn){btn.textContent='OPEN CLASSIC 2D';btn.onclick=()=>location.href='../../games/'+id+'/index.html';}
+  if(overlay)overlay.classList.remove('hidden');
+  try{parent.postMessage({type:'playverse-3d-fallback',gameId:id,reason:String(error)},'*')}catch(_){}
+ }
+})();
+</script></body></html>
