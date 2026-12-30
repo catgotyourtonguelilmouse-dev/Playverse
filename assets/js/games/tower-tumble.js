@@ -1,0 +1,27 @@
+(() => {
+  'use strict';
+  const c=document.getElementById('c'),ctx=c.getContext('2d'),$=id=>document.getElementById(id),fx=window.PlayverseGameFeel,W=c.width,H=c.height;
+  let running=false,raf=0,last=0,state;const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  function reset(){state={blocks:[{x:245,w:230,y:392,h:24,base:true}],current:{x:5,w:230,y:362,h:24},dir:1,speed:185,floors:0,score:0,over:false,fragments:[],spark:0,perfects:0,elapsed:0};draw(0);fx?.updateBest(0);fx?.setCombo(0);fx?.setQuest('Stack 10 floors',0,10);}
+  function drop(){if(!running||state.over)return;const b=state.current,below=state.blocks[state.blocks.length-1],left=Math.max(b.x,below.x),right=Math.min(b.x+b.w,below.x+below.w),overlap=right-left;if(overlap<=0){state.over=true;fx?.shake(8,.24);fx?.setMood('hurt');fx?.tone('hit');return;}
+    const trimLeft=b.x<below.x?below.x-b.x:0,trimRight=b.x+b.w>below.x+below.w?b.x+b.w-(below.x+below.w):0,perfect=trimLeft+trimRight<8;const oldW=b.w;
+    if(trimLeft>0)state.fragments.push({x:b.x,y:b.y,w:trimLeft,vy:-40,fall:0});if(trimRight>0)state.fragments.push({x:right,y:b.y,w:trimRight,vy:-40,fall:0});
+    state.blocks.push({x:left,w:perfect?below.w:overlap,y:b.y,h:b.h,perfect});state.floors++;state.perfects=perfect?state.perfects+1:0;state.score+=perfect?Math.round(100+state.floors*18):Math.round(50+state.floors*12);if(perfect){state.spark=.5;fx?.notify('PERFECT STACK · WIDTH PRESERVED');fx?.burst((left+right)/2,b.y,'#fff0a8',22);fx?.tone('win');fx?.setCombo(state.perfects);}else{state.spark=.18;fx?.burst((left+right)/2,b.y,'#83eaff',10);fx?.tone('collect');fx?.setCombo(0);}
+    fx?.updateBest(state.score);fx?.setQuest('Stack 10 floors',state.floors,10);if(state.floors>=10)fx?.unlock('tower-ten','Skyline Builder');
+    if(overlap<22){state.over=true;fx?.notify('THE TOWER IS TOO NARROW');return;}
+    const nextW=perfect?below.w:overlap;state.current={x:state.dir>0?-nextW:W,y:Math.max(64,392-state.floors*24),w:nextW,h:24};state.dir*=-1;state.speed=Math.min(430,state.speed+12);if(state.floors>=17){state.over=true;fx?.completeQuest();fx?.notify('SKYLINE RECORD COMPLETE','success');fx?.tone('win');}
+  }
+  function update(dt){state.elapsed+=dt;state.spark=Math.max(0,state.spark-dt);const b=state.current;b.x+=state.dir*state.speed*dt;if(b.x<0){b.x=0;state.dir=1;}if(b.x+b.w>W){b.x=W-b.w;state.dir=-1;}for(const f of state.fragments){f.fall+=dt;f.vy+=440*dt;f.y+=f.vy*dt;f.x+=state.dir*20*dt;}state.fragments=state.fragments.filter(f=>f.y<H+100);}
+  function draw(t){ctx.clearRect(0,0,W,H);const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#172244');g.addColorStop(1,'#090d1d');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);for(let i=0;i<28;i++){const x=i*31%W,y=i*53%H;ctx.fillStyle='#c3d6ff33';ctx.fillRect(x,y,2,2);}ctx.fillStyle='#263958';ctx.fillRect(0,408,W,32);ctx.fillStyle='#6a86a5';ctx.fillRect(0,408,W,4);
+    const shift=Math.max(0,150-state.current.y);ctx.save();ctx.translate(0,shift);for(let i=0;i<state.blocks.length;i++){const b=state.blocks[i],hue=192+i*13;ctx.fillStyle=`hsl(${hue%360} 72% ${i===0?47:56}%)`;ctx.shadowColor=`hsl(${hue%360} 80% 65%)`;ctx.shadowBlur=b.perfect?13:5;ctx.beginPath();ctx.roundRect(b.x,b.y,b.w,b.h,4);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#ffffff55';ctx.fillRect(b.x+3,b.y+3,b.w-6,3);if(b.perfect){ctx.strokeStyle='#fff7b5';ctx.strokeRect(b.x+2,b.y+2,b.w-4,b.h-4);}}
+    const b=state.current;ctx.fillStyle='#ecb9ff';ctx.shadowColor='#d18fff';ctx.shadowBlur=state.spark>0?23:12;ctx.beginPath();ctx.roundRect(b.x,b.y,b.w,b.h,4);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#fff8';ctx.fillRect(b.x+4,b.y+3,b.w-8,3);
+    for(const f of state.fragments){ctx.globalAlpha=Math.max(0,1-f.fall*1.2);ctx.fillStyle='#d48eff';ctx.fillRect(f.x,f.y,f.w,b.h);}ctx.globalAlpha=1;ctx.restore();
+    ctx.fillStyle='#fff';ctx.font='900 17px system-ui';ctx.fillText('FLOORS '+state.floors,18,25);ctx.fillText('SCORE '+state.score,205,25);ctx.fillText('PERFECT '+state.perfects,420,25);ctx.fillStyle='#d6c8e8';ctx.font='12px system-ui';ctx.fillText('TAP / SPACE TO DROP · PERFECT ALIGNMENTS EARN BONUS',18,437);
+    if(state.over){ctx.fillStyle='#050918df';ctx.fillRect(0,0,W,H);ctx.textAlign='center';ctx.fillStyle=state.floors>=10?'#fff0a5':'#ff8ca8';ctx.font='900 35px system-ui';ctx.fillText(state.floors>=10?'TOWER COMPLETE':'TOWER TUMBLED',W/2,H/2-10);ctx.fillStyle='#fff';ctx.font='15px system-ui';ctx.fillText('Floors: '+state.floors+' · Score: '+state.score,W/2,H/2+24);ctx.textAlign='left';}
+  }
+  function loop(t){if(!running)return;const dt=Math.min(.04,(t-last)/1000||.016);last=t;update(dt);draw(t);if(state.over){running=false;return;}raf=requestAnimationFrame(loop);}
+  function start(){if(running||state.over)return;running=true;last=performance.now();raf=requestAnimationFrame(loop);}
+  $('start').onclick=start;$('pause').onclick=()=>{running=false;cancelAnimationFrame(raf);$('msg').textContent='Paused';};$('restart').onclick=()=>{running=false;cancelAnimationFrame(raf);reset();$('msg').textContent='Ready';};$('action').onclick=drop;
+  window.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();drop();}});c.addEventListener('pointerdown',()=>{if(!running)start();else drop();});
+  reset();$('msg').textContent='Tap canvas / ACTION / SPACE to drop the moving block. Keep overlap, land perfect stacks for score bonuses.';parent.postMessage({type:'playverse-classic-ready',gameId:'tower-tumble'},'*');
+})();
