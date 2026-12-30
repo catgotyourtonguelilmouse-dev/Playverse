@@ -35,10 +35,420 @@ html:fullscreen .legend{display:none!important}
   html:fullscreen .actions .btn,html:fullscreen .btnrow .btn{min-height:40px!important}
 }
 
-</style><link rel="stylesheet" href="../../assets/css/playverse-motion.css?v=12.2.0"><script src="../../assets/js/playverse-automation.js?v=12.2.0"></script><script src="../../assets/js/playverse-engine.js?v=12.2.0"></script>
-<script src="../../assets/js/playverse-3d.js?v=12.2.0"></script>
-<link rel="stylesheet" href="../../assets/css/playverse-3d.css?v=12.2.0">
-</head><body><main class="wrap"><div class="top"><div class="brand">PLAYVERSE <em>/ STRATEGY ORIGINAL · V12.2 STABLE</em></div><a class="back" href="../../index.html" target="_top">← LIBRARY</a></div><section class="panel"><div class="head"><div><div class="title">STARHOLD DEFENSE</div><div class="sub">Build the line. Shape the kill zone. Hold through ten enemy waves.</div></div><div class="hud"><div class="stat"><small>Wave</small><b id="wave">0 / 10</b></div><div class="stat"><small>Credits</small><b id="credits">260</b></div><div class="stat"><small>Core</small><b id="core">12</b></div><div class="stat"><small>Hostiles</small><b id="hostiles">0</b></div><button class="sound" id="sound">SFX ON</button><button class="sound" id="pauseWave">Ⅱ PAUSE</button><button class="full" id="fullscreen"><svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M3 16v5h5m13-5v5h-5"/></svg><span>FULLSCREEN</span></button></div></div><div class="layout"><div><div class="stage" id="stage"><canvas id="field" width="1040" height="640"></canvas><div class="overlay" id="overlay"><div class="dialog"><h2 id="overlayTitle">THE STARHOLD FRONTIER</h2><p id="overlayText">A ten-wave tower-defense campaign. Build on glowing pads, combine Pulse, Frost and Siege towers, upgrade chokepoints and defend the core. Touch pads work on phones and tablets.</p><button class="btn primary" id="start">OPEN THE GATES</button></div></div></div><div class="legend"><span>Click a tower pad to build</span><span>Click a built tower to inspect / upgrade</span><span>Start wave when your defenses are ready</span></div></div>
+</style><!-- V12.3 self-contained Classic CSS: motion -->
+<style data-pv-classic-bundle="motion">
+/* Shared V9 motion language. Keeps the V8 visual identity, adds motion without layout shifts. */
+@keyframes pvPanelEnter { from { opacity: 0; transform: translateY(7px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes pvGlowPulse { 0%,100% { filter: drop-shadow(0 0 3px #b985ff44); } 50% { filter: drop-shadow(0 0 10px #c68cffaa); } }
+@keyframes pvFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes pvButtonPress { from { transform: scale(1); } 50% { transform: scale(.965); } to { transform: scale(1); } }
+@keyframes pvCanvasEnter { from { opacity: .75; filter: brightness(.82) saturate(.8); } to { opacity: 1; filter: brightness(1) saturate(1); } }
+@keyframes pvTileSpawn { 0% { opacity: 0; transform: translateY(-10px) scale(.82); filter: brightness(1.8); } 70% { opacity: 1; transform: translateY(2px) scale(1.04); } 100% { opacity: 1; transform: translateY(0) scale(1); filter: brightness(1); } }
+@keyframes pvTileSelected { 0%,100% { box-shadow: 0 0 0 2px #ffe6a4, 0 0 8px #ffdb8a66; } 50% { box-shadow: 0 0 0 3px #fff2c7, 0 0 20px #ffdb8acc; } }
+@keyframes pvSpecialCrystal { from { filter: brightness(1) drop-shadow(0 0 4px #fff1bd); } to { filter: brightness(1.3) drop-shadow(0 0 13px #e7a5ff); } }
+.panel, .card, .gamecard, .game-shell, .side, .unit-panel { animation: pvPanelEnter .42s cubic-bezier(.2,.75,.25,1) both; }
+button:active { animation: pvButtonPress .16s ease-out; }
+canvas { animation: pvCanvasEnter .55s ease-out both; }
+.pv-ambient { animation: pvFloat 3.4s ease-in-out infinite; }
+.tile { animation: pvTileSpawn .24s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--pv-tile-delay, 0ms); }
+.tile.selected { animation: pvTileSelected .8s ease-in-out infinite; }
+.tile.special { animation: pvSpecialCrystal .85s ease-in-out infinite alternate; }
+.pv-reduced-motion *, .pv-reduced-motion *::before, .pv-reduced-motion *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; } }
+
+/* Recovery build: avoid expensive compositing and staggered entry animations on phones. */
+@media(max-width:700px){
+  canvas{animation:none!important;filter:none!important}
+  .tile{animation:none!important;animation-delay:0ms!important}
+  .pv-ambient{animation:none!important}
+}
+
+</style><!-- V12.3 self-contained Classic runtime: automation -->
+<script data-pv-classic-bundle="automation">
+/* Playverse V10 local automation + motion preferences. Keep the V9 storage namespace for save compatibility. */
+(function () {
+  'use strict';
+  const STORE = 'playverse_v9_';
+  const safeRead = (key, fallback = null) => {
+    try {
+      const value = localStorage.getItem(STORE + key);
+      return value == null ? fallback : JSON.parse(value);
+    } catch (_) { return fallback; }
+  };
+  const safeWrite = (key, value) => {
+    try { localStorage.setItem(STORE + key, JSON.stringify(value)); return true; }
+    catch (_) { return false; }
+  };
+  const reduced = () => {
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+    catch (_) { return false; }
+  };
+  const api = {
+    get reducedMotion() { return reduced(); },
+    get quality() { return safeRead('fx_quality', 'high'); },
+    set quality(value) { safeWrite('fx_quality', value === 'low' ? 'low' : 'high'); },
+    save(key, value) { return safeWrite('save_' + key, value); },
+    load(key, fallback = null) { return safeRead('save_' + key, fallback); },
+    track(game, event, detail = {}) {
+      const all = safeRead('activity', []);
+      all.push({ game, event, detail, at: Date.now() });
+      safeWrite('activity', all.slice(-80));
+      const totals = safeRead('totals', {});
+      totals[game] = totals[game] || {};
+      totals[game][event] = (totals[game][event] || 0) + 1;
+      safeWrite('totals', totals);
+    },
+    pauseWhenHidden(callback) {
+      if (typeof callback !== 'function') return () => {};
+      const handler = () => { if (document.hidden) callback(); };
+      document.addEventListener('visibilitychange', handler);
+      window.addEventListener('pagehide', handler);
+      return () => {
+        document.removeEventListener('visibilitychange', handler);
+        window.removeEventListener('pagehide', handler);
+      };
+    },
+    clamp(value, min, max) { return Math.max(min, Math.min(max, value)); },
+    easeOutCubic(t) { const x = this.clamp(t, 0, 1); return 1 - Math.pow(1 - x, 3); },
+    reducedScale(value) { return reduced() ? 0 : value; }
+  };
+  window.PlayverseAutomation = api;
+  document.documentElement.classList.toggle('pv-reduced-motion', reduced());
+  if (window.matchMedia) {
+    try { window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', e => document.documentElement.classList.toggle('pv-reduced-motion', e.matches)); }
+    catch (_) {}
+  }
+})();
+
+</script><!-- V12.3 self-contained Classic runtime: engine -->
+<script data-pv-classic-bundle="engine">
+/* Playverse V10 shared 2D runtime.
+   Lightweight, dependency-free systems for animation, particles, camera shake,
+   tweens, input and frame timing. All time values are seconds. */
+(function (global) {
+  'use strict';
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const lerp=(a,b,t)=>a+(b-a)*t;
+  const ease={
+    linear:t=>t,
+    outCubic:t=>1-Math.pow(1-t,3),
+    inOutCubic:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,
+    outBack:t=>{const c=1.70158;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)}
+  };
+
+  class FrameClock {
+    constructor(maxDelta=.04){this.last=0;this.maxDelta=maxDelta;this.elapsed=0}
+    tick(timestamp){const dt=this.last?clamp((timestamp-this.last)/1000,0,this.maxDelta):0;this.last=timestamp;this.elapsed+=dt;return dt}
+    reset(){this.last=0}
+  }
+
+  class SpriteAnimator {
+    constructor(frames=[], clips={}) {
+      this.frames=frames;this.clips={};this.name=null;this.index=0;this.acc=0;this.finished=false;this.playbackRate=1;
+      Object.entries(clips).forEach(([name,clip])=>this.define(name,clip));
+      const first=Object.keys(this.clips)[0];if(first)this.play(first);
+    }
+    define(name,clip){this.clips[name]={frames:clip.frames||[],fps:clip.fps||8,loop:clip.loop!==false,next:clip.next||null};return this}
+    play(name,restart=true){
+      if(!this.clips[name])return this;
+      if(this.name===name&&!restart&&!this.finished)return this;
+      this.name=name;this.index=0;this.acc=0;this.finished=false;return this;
+    }
+    update(dt){
+      const clip=this.clips[this.name];if(!clip||this.finished||!clip.frames.length)return;
+      this.acc+=Math.max(0,dt)*this.playbackRate;
+      const frameTime=1/Math.max(1,clip.fps);
+      let guard=0;
+      while(this.acc>=frameTime&&guard++<12){
+        this.acc-=frameTime;this.index++;
+        if(this.index>=clip.frames.length){
+          if(clip.loop)this.index=0;
+          else {this.index=clip.frames.length-1;this.finished=true;if(clip.next)this.play(clip.next);break}
+        }
+      }
+    }
+    frameIndex(){const c=this.clips[this.name];return c&&c.frames.length?c.frames[this.index]:0}
+    image(){return this.frames[this.frameIndex()]||null}
+    draw(ctx,x,y,w,h,options={}){
+      const img=this.image();if(!img||!img.complete||!img.naturalWidth)return false;
+      ctx.save();ctx.globalAlpha*=options.alpha==null?1:options.alpha;
+      ctx.translate(x,y);if(options.rotation)ctx.rotate(options.rotation);
+      if(options.flipX)ctx.scale(-1,1);
+      if(options.glow){ctx.shadowBlur=options.glow;ctx.shadowColor=options.glowColor||'#b985ff'}
+      ctx.drawImage(img,-w/2,-h/2,w,h);ctx.restore();return true;
+    }
+  }
+
+  class ParticleSystem {
+    constructor(options={}) {
+      this.baseMax=options.maxParticles||240;this.max=this.baseMax;this.particles=[];this.rings=[];
+      let reduced=false,smallDevice=false;
+      try{reduced=!!(global.matchMedia&&global.matchMedia('(prefers-reduced-motion: reduce)').matches);smallDevice=!!(global.matchMedia&&global.matchMedia('(max-width: 700px)').matches)||Number(global.navigator?.deviceMemory||8)<=4||Number(global.navigator?.hardwareConcurrency||8)<=4}catch(_){}
+      let saved='high';try{saved=global.PlayverseAutomation?.quality||'high'}catch(_){}
+      this.quality=options.quality||((reduced||smallDevice)?'low':saved);
+      if(this.quality==='low')this.max=Math.min(this.baseMax,110);this.gravity=options.gravity==null?0:options.gravity;
+    }
+    setQuality(level){this.quality=level==='low'?'low':'high';this.max=this.quality==='low'?Math.min(this.baseMax,180):this.baseMax;if(this.particles.length>this.max)this.particles.splice(0,this.particles.length-this.max)}
+    burst(x,y,color='#d7a2ff',count=14,options={}) {
+      const scale=this.quality==='low'?.55:1,n=Math.max(1,Math.round(count*scale));
+      for(let i=0;i<n;i++){
+        if(this.particles.length>=this.max)this.particles.shift();
+        const a=Math.random()*Math.PI*2,s=(options.speedMin||45)+Math.random()*(options.speedMax||220);
+        const life=(options.lifeMin||.22)+Math.random()*(options.lifeMax||.52);
+        this.particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life,max:life,size:(options.sizeMin||1.5)+Math.random()*(options.sizeMax||4.5),color,drag:options.drag||.985,gravity:options.gravity==null?this.gravity:options.gravity,shape:options.shape||'spark',rotation:Math.random()*6.28,spin:(Math.random()-.5)*9});
+      }
+      if(options.ring!==false)this.shockwave(x,y,color,options.radius||42,options.ringLife||.32);
+    }
+    shockwave(x,y,color='#fff',radius=48,life=.3){this.rings.push({x,y,color,radius,life,max:life})}
+    trail(x,y,color='#d7a2ff',count=2){this.burst(x,y,color,count,{speedMin:8,speedMax:42,lifeMin:.1,lifeMax:.22,sizeMin:1,sizeMax:2,gravity:-4,ring:false})}
+    update(dt){
+      for(const p of this.particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=Math.pow(p.drag,dt*60);p.vy=p.vy*Math.pow(p.drag,dt*60)+p.gravity*dt;p.life-=dt;p.rotation+=p.spin*dt}
+      this.particles=this.particles.filter(p=>p.life>0);
+      for(const r of this.rings)r.life-=dt;
+      this.rings=this.rings.filter(r=>r.life>0);
+    }
+    draw(ctx){
+      ctx.save();ctx.globalCompositeOperation='lighter';
+      for(const r of this.rings){const t=1-r.life/r.max;ctx.globalAlpha=(1-t)*.65;ctx.strokeStyle=r.color;ctx.lineWidth=Math.max(1,3*(1-t));ctx.shadowBlur=12;ctx.shadowColor=r.color;ctx.beginPath();ctx.arc(r.x,r.y,Math.max(2,r.radius*t),0,Math.PI*2);ctx.stroke()}
+      for(const p of this.particles){const a=clamp(p.life/p.max,0,1);ctx.globalAlpha=a;ctx.fillStyle=p.color;ctx.strokeStyle=p.color;ctx.shadowBlur=7;ctx.shadowColor=p.color;
+        if(p.shape==='dust'){ctx.beginPath();ctx.ellipse(p.x,p.y,p.size*1.8,p.size,0,0,Math.PI*2);ctx.fill()}
+        else {ctx.lineWidth=Math.max(.7,p.size*.7);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-p.vx*.025,p.y-p.vy*.025);ctx.stroke();ctx.beginPath();ctx.arc(p.x,p.y,Math.max(.8,p.size*.48),0,Math.PI*2);ctx.fill()}
+      }
+      ctx.restore();
+    }
+    clear(){this.particles.length=0;this.rings.length=0}
+  }
+
+  class ScreenFX {
+    constructor(){this.shakeTime=0;this.shakeDuration=0;this.shakePower=0;this.flashTime=0;this.flashColor='#fff'}
+    shake(power=5,duration=.18){this.shakePower=Math.max(this.shakePower,power);this.shakeDuration=Math.max(this.shakeDuration,duration);this.shakeTime=this.shakeDuration}
+    flash(color='#fff',duration=.12){this.flashColor=color;this.flashTime=Math.max(this.flashTime,duration)}
+    update(dt){this.shakeTime=Math.max(0,this.shakeTime-dt);this.flashTime=Math.max(0,this.flashTime-dt);if(!this.shakeTime){this.shakePower=0;this.shakeDuration=0}}
+    apply(ctx){if(this.shakeTime){const t=this.shakeTime/Math.max(.001,this.shakeDuration),p=this.shakePower*t;ctx.translate((Math.random()-.5)*p*2,(Math.random()-.5)*p*2)}}
+    drawFlash(ctx,w,h){if(!this.flashTime)return;ctx.save();ctx.globalAlpha=clamp(this.flashTime/.12,0,1)*.24;ctx.fillStyle=this.flashColor;ctx.fillRect(0,0,w,h);ctx.restore()}
+  }
+
+  class TweenGroup {
+    constructor(){this.items=[]}
+    to(target,props,duration=.25,easing='outCubic',onComplete=null){
+      const from={};Object.keys(props).forEach(k=>from[k]=Number(target[k])||0);
+      this.items.push({target,from,to:{...props},duration:Math.max(.001,duration),time:0,ease:ease[easing]||ease.outCubic,onComplete});return target;
+    }
+    update(dt){
+      for(const t of this.items){t.time+=dt;const p=clamp(t.time/t.duration,0,1),e=t.ease(p);for(const k of Object.keys(t.to))t.target[k]=lerp(t.from[k],t.to[k],e);if(p>=1){t.done=true;if(t.onComplete)t.onComplete()}}
+      this.items=this.items.filter(t=>!t.done);
+    }
+    clear(){this.items.length=0}
+  }
+
+  class AdaptiveQuality {
+    constructor(options={}){let mobile=false;try{mobile=!!(global.matchMedia&&global.matchMedia('(max-width: 700px)').matches)||Number(global.navigator?.deviceMemory||8)<=4||Number(global.navigator?.hardwareConcurrency||8)<=4}catch(_){};this.quality=options.initial||(mobile?'low':'high');try{if(global.PlayverseAutomation&&!mobile)this.quality=global.PlayverseAutomation.quality}catch(_){};this.onChange=options.onChange||(()=>{});this.sampleTime=0;this.samples=0;this.lowTime=0;this.highTime=0;this.lastFps=60}
+    update(dt){if(!dt||dt<=0)return;this.sampleTime+=dt;this.samples++;if(this.sampleTime>=1){this.lastFps=this.samples/this.sampleTime;const period=this.sampleTime;this.sampleTime=0;this.samples=0;if(this.lastFps<43){this.lowTime+=period;this.highTime=0}else if(this.lastFps>53){this.highTime+=period;this.lowTime=0}else{this.lowTime=Math.max(0,this.lowTime-period*.5);this.highTime=0}if(this.quality!=='low'&&this.lowTime>=2.2)this.set('low');else if(this.quality!=='high'&&this.highTime>=6)this.set('high')}}
+    set(level){const next=level==='low'?'low':'high';if(next===this.quality)return;this.quality=next;this.lowTime=0;this.highTime=0;try{if(global.PlayverseAutomation)global.PlayverseAutomation.quality=next}catch(_){};this.onChange(next)}
+  }
+
+  class Camera2D {
+    constructor(){this.x=0;this.y=0;this.zoom=1;this.target=null;this.smoothing=9;this.shakeTime=0;this.shakeDuration=0;this.shakePower=0}
+    follow(target,smoothing=9){this.target=target;this.smoothing=smoothing}
+    kick(power=5,duration=.18){this.shakePower=Math.max(power,this.shakePower);this.shakeDuration=Math.max(duration,this.shakeDuration);this.shakeTime=this.shakeDuration}
+    update(dt){if(this.target){const a=1-Math.exp(-this.smoothing*dt);this.x=lerp(this.x,this.target.x,a);this.y=lerp(this.y,this.target.y,a)}this.shakeTime=Math.max(0,this.shakeTime-dt)}
+    apply(ctx,viewW,viewH){const decay=this.shakeDuration?this.shakeTime/this.shakeDuration:0;const j=this.shakePower*decay;ctx.translate(viewW/2+(Math.random()-.5)*j*2,viewH/2+(Math.random()-.5)*j*2);ctx.scale(this.zoom,this.zoom);ctx.translate(-this.x,-this.y)}
+  }
+
+  class FrameGate {
+    constructor(fps){let mobile=false;try{mobile=!!(global.matchMedia&&global.matchMedia('(max-width: 700px)').matches)||Number(global.navigator?.deviceMemory||8)<=4||Number(global.navigator?.hardwareConcurrency||8)<=4}catch(_){};this.fps=fps||(mobile?30:45);this.interval=1000/this.fps;this.last=0;this.started=false}
+    shouldRun(timestamp){if(!this.started){this.last=timestamp;this.started=true;return true}const elapsed=timestamp-this.last;if(elapsed+0.5<this.interval)return false;this.last=timestamp-(elapsed%this.interval);return true}
+    reset(){this.last=0;this.started=false}
+  }
+
+  class InputRouter {
+    constructor(target=window){this.keys=new Set();this.pointer={x:0,y:0,down:false,active:false};this.target=target;this._down=e=>this.keys.add(String(e.key).toLowerCase());this._up=e=>this.keys.delete(String(e.key).toLowerCase());target.addEventListener('keydown',this._down);target.addEventListener('keyup',this._up)}
+    held(...keys){return keys.some(k=>this.keys.has(String(k).toLowerCase()))}
+    attachPointer(el,mapper){
+      const map=e=>{const r=el.getBoundingClientRect();const p=mapper?mapper(e,r):{x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height};this.pointer.x=p.x;this.pointer.y=p.y};
+      el.addEventListener('pointerdown',e=>{this.pointer.down=true;this.pointer.active=true;map(e);el.setPointerCapture&&el.setPointerCapture(e.pointerId)});
+      el.addEventListener('pointermove',e=>{if(this.pointer.down)map(e)});
+      const up=()=>{this.pointer.down=false};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+      return this;
+    }
+    destroy(){this.target.removeEventListener('keydown',this._down);this.target.removeEventListener('keyup',this._up)}
+  }
+
+  class GameLoop {
+    constructor({update,render,fixedStep=1/60,maxSteps=5}={}){this.update=update||(()=>{});this.render=render||(()=>{});this.fixedStep=fixedStep;this.maxSteps=maxSteps;this.acc=0;this.last=0;this.raf=0;this.running=false;this._tick=this._tick.bind(this)}
+    start(){if(this.running)return;this.running=true;this.last=0;this.raf=requestAnimationFrame(this._tick)}
+    stop(){this.running=false;cancelAnimationFrame(this.raf);this.acc=0}
+    _tick(t){if(!this.running)return;const dt=this.last?clamp((t-this.last)/1000,0,.1):0;this.last=t;this.acc+=dt;let steps=0;while(this.acc>=this.fixedStep&&steps<this.maxSteps){this.update(this.fixedStep);this.acc-=this.fixedStep;steps++}if(steps===this.maxSteps)this.acc=0;this.render(this.acc/this.fixedStep);this.raf=requestAnimationFrame(this._tick)}
+  }
+
+  global.PlayverseEngine={version:'10.1.0',clamp,lerp,ease,FrameClock,FrameGate,SpriteAnimator,ParticleSystem,ScreenFX,TweenGroup,Camera2D,AdaptiveQuality,InputRouter,GameLoop};
+})(window);
+
+</script>
+<!-- V12.3 self-contained Classic runtime: depth-renderer -->
+<script data-pv-classic-bundle="depth-renderer">
+/* Playverse V11.0 2.5D depth renderer — Canvas-native, mobile-safe, no external dependencies. */
+(function(global){
+'use strict';
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+function poly(g,pts,fill,stroke,sw=1){g.beginPath();g.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)g.lineTo(pts[i][0],pts[i][1]);g.closePath();if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=sw;g.stroke()}}
+function gradient(g,x,y,w,h,a,b){const q=g.createLinearGradient(x,y,x+w,y+h);q.addColorStop(0,a);q.addColorStop(1,b);return q}
+function box(g,x,y,w,h,d,colors={}){
+ const top=colors.top||'#71839f',front=colors.front||'#263953',side=colors.side||'#17253a',edge=colors.edge||'#a9c9ed';
+ g.save();g.shadowColor=colors.shadow||'#0009';g.shadowBlur=colors.shadowBlur||10;g.shadowOffsetY=d*.65;
+ poly(g,[[x,y],[x+w,y],[x+w,y+h],[x,y+h]],top,colors.stroke||edge,1);
+ g.shadowBlur=0;g.shadowOffsetY=0;
+ poly(g,[[x,y+h],[x+w,y+h],[x+w-d*.45,y+h+d],[x-d*.45,y+h+d]],front,edge,.8);
+ poly(g,[[x+w,y],[x+w,y+h],[x+w-d*.45,y+h+d],[x+w-d*.45,y+d]],side,edge,.8);
+ const gl=gradient(g,x,y,w,h,'#ffffff35','#ffffff00');poly(g,[[x+2,y+2],[x+w-2,y+2],[x+w-2,y+h-2],[x+2,y+h-2]],gl,null);
+ g.restore();
+}
+function isoTile(g,cx,cy,rx,ry,d,colors={}){
+ const top=colors.top||'#526983',front=colors.front||'#273d56',side=colors.side||'#172b42',edge=colors.edge||'#9ab8d2';
+ const pts=[[cx,cy-ry],[cx+rx,cy],[cx,cy+ry],[cx-rx,cy]];
+ g.save();g.shadowColor=colors.shadow||'#0009';g.shadowBlur=colors.shadowBlur||9;g.shadowOffsetY=d;
+ poly(g,pts,top,edge,1);g.shadowBlur=0;g.shadowOffsetY=0;
+ poly(g,[[cx-rx,cy],[cx,cy+ry],[cx,cy+ry+d],[cx-rx,cy+d]],front,edge,.7);
+ poly(g,[[cx,cy+ry],[cx+rx,cy],[cx+rx,cy+d],[cx,cy+ry+d]],side,edge,.7);
+ poly(g,[[cx,cy-ry],[cx+rx,cy],[cx,cy+ry],[cx-rx,cy]],gradient(g,cx-rx,cy-ry,rx*2,ry*2,'#ffffff40','#ffffff03'),null);
+ g.restore();
+}
+function sphere(g,x,y,r,color,opts={}){
+ g.save();g.globalAlpha=opts.alpha==null?1:opts.alpha;
+ if(opts.shadow!==false){g.fillStyle='#0008';g.beginPath();g.ellipse(x+2,y+r*.82,r*.92,r*.27,0,0,Math.PI*2);g.fill()}
+ const gr=g.createRadialGradient(x-r*.35,y-r*.45,1,x,y,r*1.2);gr.addColorStop(0,opts.highlight||'#ffffff');gr.addColorStop(.24,color);gr.addColorStop(1,opts.dark||'#101426');
+ g.shadowBlur=opts.glow||0;g.shadowColor=color;g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();g.shadowBlur=0;
+ g.fillStyle='#ffffff75';g.beginPath();g.ellipse(x-r*.27,y-r*.36,r*.25,r*.13,-.5,0,Math.PI*2);g.fill();g.restore();
+}
+function column(g,x,y,w,h,d,accent='#ba8aff'){
+ g.save();g.fillStyle='#0008';g.beginPath();g.ellipse(x+w/2,y+h+4,w*.9,8,0,0,Math.PI*2);g.fill();
+ box(g,x,y-h,w,h,d,{top:'#c0aecb',front:'#40334e',side:'#241d37',edge:'#a48db6',shadow:'#000b',shadowBlur:12});
+ g.fillStyle=accent;g.shadowBlur=15;g.shadowColor=accent;g.fillRect(x+w*.18,y-h+8,w*.18,h-16);g.fillRect(x+w*.64,y-h+8,w*.12,h-16);g.fillStyle='#f1e5ff';g.fillRect(x-3,y-h-4,w+6,6);g.restore();
+}
+function road(g,w,h,offset=0,time=0){
+ g.save();
+ poly(g,[[w*.17,h*.03],[w*.83,h*.03],[w*.995,h],[w*.005,h]],'#11132a','#a45cff66',2);
+ // raised road shoulders and reflective bevels
+ poly(g,[[w*.17,h*.03],[w*.205,h*.03],[w*.04,h],[w*.005,h]],'#24304d','#8c6bff66',1);
+ poly(g,[[w*.795,h*.03],[w*.83,h*.03],[w*.995,h],[w*.96,h]],'#24304d','#8c6bff66',1);
+ for(let i=0;i<2;i++){
+  const top=w*(.37+i*.26),bottom=w*(.31+i*.38);
+  g.strokeStyle=i?'#5ff5ff9a':'#d95cffaa';g.lineWidth=2;g.shadowBlur=11;g.shadowColor=g.strokeStyle;g.beginPath();g.moveTo(top,h*.04);g.lineTo(bottom,h);g.stroke();
+ }
+ g.shadowBlur=0;
+ for(let i=0;i<12;i++){
+   const t=((i/12+(offset*.003)%1)%1);const y=h*(.12+t*.88),p=(y/h);
+   const x1=w*(.5-p*.22),x2=w*(.5+p*.22),ww=1+p*3;
+   g.fillStyle=i%2?'#a7f5ffbb':'#fa8bffbb';g.fillRect(x1-ww,y,ww*2,2+p*3);g.fillRect(x2-ww,y,ww*2,2+p*3);
+ }
+ // animated reflective bars in the road surface
+ g.globalAlpha=.12;for(let i=0;i<7;i++){const y=((i*91+time*105)%(h+80))-30;g.fillStyle=i%2?'#9ffbff':'#ff72dc';g.fillRect(w*.25,y,w*.5,1.5)}
+ g.restore();
+}
+function arena(g,w,h,time=0){
+ g.save();
+ // raised circular arena plinth and concentric bevels
+ g.fillStyle='#0008';g.beginPath();g.ellipse(w*.5,h*.56,w*.34,h*.23,0,0,Math.PI*2);g.fill();
+ g.fillStyle='#1a1731';g.strokeStyle='#8c6bc2';g.lineWidth=3;g.beginPath();g.ellipse(w*.5,h*.54,w*.34,h*.22,0,0,Math.PI*2);g.fill();g.stroke();
+ g.fillStyle=gradient(g,w*.2,h*.32,w*.6,h*.43,'#51416c','#171a31');g.beginPath();g.ellipse(w*.5,h*.51,w*.32,h*.195,0,0,Math.PI*2);g.fill();
+ g.strokeStyle='#bf8cff65';g.lineWidth=2;for(let i=0;i<3;i++){g.beginPath();g.ellipse(w*.5,h*.51,w*(.17+i*.065),h*(.1+i*.04),0,time*.12+i,time*.12+i+Math.PI*1.65);g.stroke()}
+ const pulse=.5+.5*Math.sin(time*2.1);g.strokeStyle='#b68aff';g.globalAlpha=.25+pulse*.25;g.lineWidth=2;g.beginPath();g.ellipse(w*.5,h*.51,w*.22,h*.13,0,0,Math.PI*2);g.stroke();
+ column(g,w*.12,h*.69,32,82,10,'#9b79d8');column(g,w*.84,h*.69,32,82,10,'#9b79d8');column(g,w*.22,h*.28,26,58,8,'#c085ff');column(g,w*.75,h*.28,26,58,8,'#c085ff');
+ g.restore();
+}
+function skyGround(g,w,h,offset=0){
+ g.save();
+ const top=410,side=88;
+ // suspended island body with sloped rocky underside
+ poly(g,[[0,top],[w,top],[w*.88,top+side],[w*.12,top+side]],gradient(g,0,top,w,side,'#17465e','#092b43'),'#8ce8db66',1);
+ poly(g,[[0,top],[w,top],[w,top+7],[0,top+7]],'#77e9d1','#e1fff5',1);
+ // segmented grassy stone top
+ for(let i=0;i<16;i++){
+   const x=i*w/16,ww=w/16+2;
+   poly(g,[[x,top+8],[x+ww,top+8],[x+ww-2,top+20],[x+2,top+20]],i%2?'#2c876f':'#337f70','#9ff4d966',.6);
+ }
+ for(let i=0;i<9;i++){
+   const x=((i*131-offset*1.3)%(w+170)+w+170)%(w+170)-85;
+   const y=top-18-(i%3)*14;const ww=34+(i%3)*9;
+   poly(g,[[x-ww,y],[x+ww,y],[x+ww*.62,y+22],[x-ww*.62,y+22]],'#5a8875','#c2edc9aa',1);
+   poly(g,[[x-ww*.62,y+22],[x+ww*.62,y+22],[x+ww*.35,y+48],[x-ww*.4,y+46]],'#214c59','#6cc9b2aa',1);
+ }
+ // gold sunlit edge
+ g.strokeStyle='#c6ffe9';g.globalAlpha=.45;g.lineWidth=3;g.beginPath();g.moveTo(0,top+9);g.lineTo(w,top+9);g.stroke();g.restore();
+}
+function raisedTile(g,x,y,w,h,d,variant=0,highlight=false){
+ const palette=[
+  {top:'#426078',front:'#20374f',side:'#15283e',edge:'#7599b6'},
+  {top:'#48546c',front:'#252d43',side:'#182033',edge:'#988ba8'},
+  {top:'#554566',front:'#30213f',side:'#1d162e',edge:'#a88ab9'}
+ ];const c=palette[Math.abs(variant)%palette.length];
+ box(g,x,y,w,h,d,{...c,edge:highlight?'#9df7ff':c.edge,shadow:highlight?'#4bdcff66':'#0009',shadowBlur:highlight?15:8});
+ if(highlight){g.save();g.strokeStyle='#a8faff';g.globalAlpha=.72;g.lineWidth=2;g.strokeRect(x+4,y+4,w-8,h-8);g.restore()}
+}
+function towerBase(g,x,y,r=28,color='#64e9ff'){
+ g.save();g.fillStyle='#0009';g.beginPath();g.ellipse(x,y+15,r*1.15,r*.45,0,0,Math.PI*2);g.fill();
+ g.fillStyle='#17283c';g.strokeStyle='#829db2';g.lineWidth=2;g.beginPath();g.ellipse(x,y+5,r,r*.56,0,0,Math.PI*2);g.fill();g.stroke();
+ g.fillStyle='#304d66';g.beginPath();g.ellipse(x,y,r*.88,r*.46,0,0,Math.PI*2);g.fill();g.strokeStyle=color;g.shadowBlur=14;g.shadowColor=color;g.stroke();g.shadowBlur=0;
+ g.strokeStyle='#d8faff';g.lineWidth=2;g.beginPath();g.ellipse(x,y,r*.58,r*.3,0,0,Math.PI*2);g.stroke();g.restore();
+}
+function gemBoard(root){
+ if(!root)return;root.classList.add('pv3d-board');const shell=root.closest('.board-shell');if(shell)shell.classList.add('pv3d-board-shell');
+}
+function mount(canvas,preset){
+ if(!canvas)return null;const stage=canvas.parentElement;if(stage){stage.classList.add('pv3d-stage','pv3d-'+preset);stage.dataset.pv3d=preset}
+ canvas.classList.add('pv3d-surface');canvas.dataset.pv3d=preset;
+ return {preset,canvas,stage};
+}
+function castShadow(g,x,y,rx,ry=rx*.32,alpha=.35){g.save();g.fillStyle=`rgba(0,0,0,${alpha})`;g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.fill();g.restore()}
+function damageFlash(g,x,y,r,color='#fff'){g.save();g.globalAlpha=.75;g.strokeStyle=color;g.lineWidth=4;g.shadowBlur=18;g.shadowColor=color;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.stroke();g.restore()}
+global.Playverse3D={version:'11.0.0',clamp,lerp,poly,box,isoTile,sphere,column,road,arena,skyGround,raisedTile,towerBase,gemBoard,mount,castShadow,damageFlash};
+})(window);
+
+</script>
+<!-- V12.3 self-contained Classic CSS: depth-style -->
+<style data-pv-classic-bundle="depth-style">
+/* Playverse V11 2.5D depth presentation */
+.pv3d-stage{isolation:isolate;box-shadow:inset 0 1px 0 #ffffff30,0 7px 16px #0006}
+.pv3d-surface{position:relative;z-index:1;transform:none!important;filter:none!important;backface-visibility:visible}
+.pv3d-stage:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,#ffffff0c 0%,transparent 16%,transparent 78%,#00000024 100%);box-shadow:inset 0 1px 0 #ffffff3b,inset 0 -12px 20px #02040b33}
+.pv3d-stage:after{content:"";position:absolute;left:3%;right:3%;bottom:1px;height:3px;z-index:3;pointer-events:none;border-radius:50%;background:linear-gradient(90deg,transparent,#cf9affaa,#7ef6ff88,transparent);filter:blur(3px)}
+.pv3d-neon-drift{border-color:#a34eff!important;box-shadow:0 0 0 1px #e48bff22,0 0 30px #c349ff20,inset 0 0 25px #d15aff12!important}
+.pv3d-rune-raiders{border-color:#9e74df!important;box-shadow:0 0 0 1px #c48bff25,0 0 34px #9b4cff24,inset 0 0 24px #b17cff14!important}
+.pv3d-skybound-sprint{border-color:#78e6e3!important;box-shadow:0 0 0 1px #8efff022,0 0 34px #4fd4e322,inset 0 0 25px #82fff013!important}
+.pv3d-hexfront-tactics{border-color:#80c8e4!important;box-shadow:0 0 0 1px #84e2ff22,0 0 30px #49cfff1c,inset 0 0 24px #8feaff12!important}
+.pv3d-vault-of-echoes{border-color:#bd8bdf!important;box-shadow:0 0 0 1px #e5b2ff20,0 0 33px #a45cff23,inset 0 0 24px #c78cff12!important}
+.pv3d-starhold-defense{border-color:#8bd8ff!important;box-shadow:0 0 0 1px #a7eaff21,0 0 32px #4dc6ff22,inset 0 0 24px #90eaff12!important}
+.pv3d-crystal-cascade{border-color:#d7a4ff!important;box-shadow:0 0 0 1px #eab7ff24,0 0 28px #c56aff23!important}
+.pv3d-board-shell{perspective:1100px;transform-style:preserve-3d;background:linear-gradient(145deg,#1b1731,#0c1021)!important;box-shadow:inset 0 2px 0 #ffffff3b,inset 0 -18px 35px #0008,0 22px 35px #0008!important}
+.pv3d-board{transform:none!important;filter:none!important}
+.pv3d-board .tile{border-color:#ffffff35!important;border-radius:8px!important;background:linear-gradient(145deg,#5b4b73 0%,#35294d 55%,#211a39 100%)!important;box-shadow:inset 0 1px 0 #ffffff40,0 2px 0 #130d23!important;transform:none!important;transition:border-color .12s,background .12s!important}
+.pv3d-board .tile:before{content:"";position:absolute;inset:2px 2px auto;height:25%;border-radius:7px;background:linear-gradient(#ffffff32,transparent);pointer-events:none}
+.pv3d-board .tile svg{filter:drop-shadow(0 2px 2px #0008)!important;transform:none!important}
+.pv3d-board .tile.selected{transform:scale(1.025)!important;box-shadow:inset 0 1px 0 #fff9,0 0 0 2px #f2dbff,0 3px 8px #0008!important}
+@media(max-width:700px){.pv3d-surface{transform:perspective(1400px) rotateX(.55deg);filter:saturate(1.08) contrast(1.035) drop-shadow(0 7px 8px #0008)}.pv3d-board{transform:perspective(1500px) rotateX(4.5deg);filter:drop-shadow(0 10px 8px #0008)}.pv3d-board .tile{box-shadow:inset 0 1px 0 #ffffff44,0 3px 0 #130d23,0 5px 7px #0008!important}}
+@media(prefers-reduced-motion:reduce){.pv3d-surface,.pv3d-board,.pv3d-board .tile{transform:none!important;transition:none!important}}
+
+@media(max-width:700px){
+ .pv3d-stage:before,.pv3d-stage:after{display:none!important}
+ .pv3d-surface{transform:none!important;filter:none!important}
+ .pv3d-board-shell{perspective:none!important;transform:none!important;box-shadow:none!important}
+ .pv3d-board{perspective:none!important;transform:none!important}
+ .pv3d-board .tile{box-shadow:inset 0 1px 0 #ffffff35,0 2px 0 #130d23!important}
+}
+
+</style>
+<script data-pv-classic-diagnostics="starhold-defense">
+(function(){
+  const gameId='starhold-defense';
+  function report(message){
+    try{if(window.parent!==window)window.parent.postMessage({type:'playverse-classic-error',gameId,message:String(message||'Unknown Classic 2D error')},'*')}catch(_){}
+  }
+  window.addEventListener('error',function(event){report(event.message||event.error||'Script error')});
+  window.addEventListener('unhandledrejection',function(event){report(event.reason||'Unhandled promise rejection')});
+})();
+</script>
+</head><body><main class="wrap"><div class="top"><div class="brand">PLAYVERSE <em>/ STRATEGY ORIGINAL · V12.3 CLASSIC FIX</em></div><a class="back" href="../../index.html" target="_top">← LIBRARY</a></div><section class="panel"><div class="head"><div><div class="title">STARHOLD DEFENSE</div><div class="sub">Build the line. Shape the kill zone. Hold through ten enemy waves.</div></div><div class="hud"><div class="stat"><small>Wave</small><b id="wave">0 / 10</b></div><div class="stat"><small>Credits</small><b id="credits">260</b></div><div class="stat"><small>Core</small><b id="core">12</b></div><div class="stat"><small>Hostiles</small><b id="hostiles">0</b></div><button class="sound" id="sound">SFX ON</button><button class="sound" id="pauseWave">Ⅱ PAUSE</button><button class="full" id="fullscreen"><svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M3 16v5h5m13-5v5h-5"/></svg><span>FULLSCREEN</span></button></div></div><div class="layout"><div><div class="stage" id="stage"><canvas id="field" width="1040" height="640"></canvas><div class="overlay" id="overlay"><div class="dialog"><h2 id="overlayTitle">THE STARHOLD FRONTIER</h2><p id="overlayText">A ten-wave tower-defense campaign. Build on glowing pads, combine Pulse, Frost and Siege towers, upgrade chokepoints and defend the core. Touch pads work on phones and tablets.</p><button class="btn primary" id="start">OPEN THE GATES</button></div></div></div><div class="legend"><span>Click a tower pad to build</span><span>Click a built tower to inspect / upgrade</span><span>Start wave when your defenses are ready</span></div></div>
 <aside class="side"><h3>Build Arsenal</h3><div class="builds"><button class="build active" data-type="pulse"><svg viewBox="0 0 24 24"><path d="M12 2 4 9l8 13 8-13Z"/><path d="M12 2v20M4 9h16"/></svg><span><b>Pulse Spire · 70</b><small>Balanced bolt · reliable reach</small></span></button><button class="build" data-type="frost"><svg viewBox="0 0 24 24"><path d="M12 2v20M4 6l16 12M20 6 4 18M8 3l4 4 4-4M8 21l4-4 4 4"/></svg><span><b>Frost Prism · 90</b><small>Slows targets · control tower</small></span></button><button class="build" data-type="cannon"><svg viewBox="0 0 24 24"><path d="M4 18h16M6 18V9h12v9M9 9V5h6v4M12 5V2"/><circle cx="12" cy="14" r="2"/></svg><span><b>Siege Cannon · 125</b><small>Heavy splash · slow fire</small></span></button></div><div class="note" id="note">Choose a tower, then click an empty build pad.</div><div class="btnrow"><button class="btn primary" id="waveBtn">START WAVE 1 ↗</button><button class="btn" id="upgrade" disabled>UPGRADE</button><button class="btn" id="sell" disabled>SELL</button><button class="btn" id="restart">RESET</button></div><p><b>Command advice</b><br>Pulse towers are efficient early. Frost towers create longer firing windows. Cannons punish dense waves. Place upgrades where paths turn so towers fire longer at each target.</p><p><span style="color:#9df4e9">●</span> Flying wisps resist slow effects. <span style="color:#ffc57c">●</span> Brutes have heavy armor. Commanders arrive on waves 5 and 10.</p></aside></div></section></main>
 <script>
 const c=document.getElementById('field'),g=c.getContext('2d'),$=id=>document.getElementById(id),W=c.width,H=c.height;Playverse3D.mount(c,'starhold-defense');let art=new Image();art.src='../../assets/backgrounds/starhold-frontier.webp';const towerArt={pulse:new Image(),frost:new Image(),cannon:new Image()},enemyArt={wisp:new Image(),brute:new Image(),commander:new Image()};towerArt.pulse.src='../../assets/sprites/star-pulse.png';towerArt.frost.src='../../assets/sprites/star-frost.png';towerArt.cannon.src='../../assets/sprites/star-cannon.png';enemyArt.wisp.src='../../assets/sprites/star-wisp.png';enemyArt.brute.src='../../assets/sprites/star-brute.png';enemyArt.commander.src='../../assets/sprites/star-commander.png';
@@ -107,7 +517,7 @@ reset();state='ready';restoreBuildSetup();$('overlay').classList.remove('hidden'
 </script>
 
 <script>
-/* V12.2 parent handshake: only announce ready after core handlers exist. */
+/* V12.3 self-contained parent handshake: only announce ready after core handlers exist. */
 (function(){try{const ok=(typeof reset==='function' && typeof startWave==='function' && !!document.getElementById('start')?.onclick && !!document.getElementById('waveBtn')?.onclick);if(ok&&window.parent!==window)window.parent.postMessage({type:'playverse-classic-ready',gameId:'starhold-defense'},'*');}catch(error){try{window.parent?.postMessage({type:'playverse-classic-error',gameId:'starhold-defense',message:String(error)},'*')}catch(_){}}})();
 </script>
-</body></html>
+<script src="../../assets/js/playverse-gamefeel.js?v=12.8.0"></script></body></html>
