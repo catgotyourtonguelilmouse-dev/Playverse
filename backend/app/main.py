@@ -63,7 +63,7 @@ GAMES = [
          launch_path="/games3d/starhold-defense/index.html", classic_path="/games/starhold-defense/index.html"),
 ]
 
-app = FastAPI(title="Playverse API", version="12.2.0",
+app = FastAPI(title="Playverse API", version="12.3.0",
               description="Catalog API foundation for seven Playverse Originals; Classic 2D is the safe default and WebGL 3D is opt-in.")
 origins = os.getenv("PLAYVERSE_ALLOWED_ORIGINS", "http://localhost:8000").split(",")
 app.add_middleware(CORSMiddleware, allow_origins=origins, allow_credentials=True,
