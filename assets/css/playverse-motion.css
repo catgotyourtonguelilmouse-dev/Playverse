@@ -23,3 +23,13 @@ canvas { animation: pvCanvasEnter .55s ease-out both; }
   .tile{animation:none!important;animation-delay:0ms!important}
   .pv-ambient{animation:none!important}
 }
+
+/* V12.8: readable icon motion and responsive game-card feedback. */
+@keyframes pvSigilFloat { 0%,100% { transform: translateY(0) rotate(-7deg); } 50% { transform: translateY(-3px) rotate(0deg); } }
+@keyframes pvSigilGlow { 0%,100% { filter: drop-shadow(0 0 5px #dcaaff88); } 50% { filter: drop-shadow(0 0 11px #9ceeffbb); } }
+.cover-mark { animation: pvSigilFloat 3.2s ease-in-out infinite; transition: border-color .2s, box-shadow .2s; }
+.cover-mark img { animation: pvSigilGlow 2.8s ease-in-out infinite; }
+.gamecard:hover .cover-mark { border-color: #fff; box-shadow: 0 0 22px #c183ff99; }
+.gamecard:active { transform: translateY(-1px) scale(.995); }
+@media (prefers-reduced-motion: reduce) { .cover-mark, .cover-mark img { animation: none !important; } }
+@media (max-width:700px) { .cover-mark { animation:none !important; } .cover-mark img { animation:none !important; } }
